@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>เปียโนจากศูนย์</title>
-<meta name="claude:search" content="Thai piano and keyboard course for complete beginners, with 12 lessons from finding the note C to playing with both hands. Notes fall toward an on-screen piano that waits for the right key, shows finger numbers and sheet music, and keeps stars. Played by touch, mouse, computer keyboard or by listening to a real instrument. Falling-notes piano trainer in crimson, yellow and sky blue.">
+<meta name="claude:search" content="Thai piano and keyboard course for complete beginners, with 12 lessons from finding the note C to playing with both hands. Notes fall toward an on-screen piano that waits for the right key, shows finger numbers and sheet music, and keeps stars. Played by touch, mouse, computer keyboard USB MIDI keyboard, or by listening to a real instrument. Falling-notes piano trainer in crimson, yellow and sky blue.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Mitr:wght@500;600&family=Noto+Music&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a10);--ink:light-dark(#2a0c14,#fbeef0);--mute:light-dark(#6d4a53,#cfaab3);--line:light-dark(#ecd9dd,#46232d);--felt:#8f1230;--deep:#5f0a20;--r:#ffd028;--l:#6fd0ff;--ok:light-dark(#8f1230,#ffd028)}
@@ -70,6 +70,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <div class="seg" id="hands"><button data-h="l">มือซ้าย</button><button data-h="r">มือขวา</button><button data-h="b">สองมือ</button></div>
 <label for="bpm">ความเร็ว <input type="range" id="bpm" min="40" max="120" step="5"><output id="bv"></output></label>
 <button id="lab" aria-pressed="true">ชื่อโน้ตบนคีย์</button>
+<button id="midi" aria-pressed="false">ต่อคีย์บอร์ด USB (MIDI)</button>
 <button id="mic" aria-pressed="false">ฟังเปียโนจริงผ่านไมค์</button>
 </div>
 <p id="hint"></p>
@@ -131,10 +132,10 @@ const save=()=>{try{localStorage.setItem('piano0',JSON.stringify(S))}catch{}};
 // ---- เสียง ----
 let ac,wave,bus;const vox={};
 const wake=()=>{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();wave=ac.createPeriodicWave(new Float32Array(9),new Float32Array([0,1,.5,.28,.16,.09,.06,.03,.02]));bus=ac.createDynamicsCompressor();bus.connect(ac.destination)}if(ac.state!='running')ac.resume().catch(()=>{})};
-const sound=(m,dur)=>{wake();quiet(m);const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),hz=440*2**((m-69)/12);
+const sound=(m,dur,v=.8)=>{const a=.08+.3*v*v;wake();quiet(m);const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),hz=440*2**((m-69)/12);
 o.setPeriodicWave(wave);o.frequency.value=hz;f.type='lowpass';f.frequency.setValueAtTime(hz*9,t);f.frequency.exponentialRampToValueAtTime(hz*2.5,t+1.2);
-g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.005);g.gain.exponentialRampToValueAtTime(.12,t+.35);g.gain.exponentialRampToValueAtTime(.0008,t+4);
-o.connect(f).connect(g).connect(bus);o.start();o.stop(t+4.1);const v={o,g};vox[m]=v;if(dur)setTimeout(()=>vox[m]==v&&quiet(m),dur*1000)};
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.005);g.gain.exponentialRampToValueAtTime(a*.38,t+.35);g.gain.exponentialRampToValueAtTime(.0008,t+4);
+o.connect(f).connect(g).connect(bus);o.start();o.stop(t+4.1);const x={o,g};vox[m]=x;if(dur)setTimeout(()=>vox[m]==x&&quiet(m),dur*1000)};
 const quiet=m=>{const v=vox[m];if(!v)return;delete vox[m];v.g.gain.cancelScheduledValues(ac.currentTime);v.g.gain.setTargetAtTime(0,ac.currentTime,.07);v.o.stop(ac.currentTime+.5)};
 const tick=hi=>{wake();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hi?1900:1400;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(bus);o.start();o.stop(t+.06)};
 
@@ -187,11 +188,11 @@ else{const T=mode=='wait'?steps.length:notes.filter(x=>x.mine).length,ok=mode=='
 if(all){S.stars[S.i]=Math.max(S.stars[S.i]||0,n);save();list()}else p+=' เลือกสองมือเพื่อเก็บดาว'}
 $('stars').innerHTML=n?st(n).replace(/class="y" fill="#7d4353"/g,'fill="#ffd028"'):'';$('dh').textContent=h;$('dp').textContent=p;$('nextb').textContent=mode=='listen'?'ฝึกทีละโน้ต':S.i<L.length-1?'บทถัดไป':'กลับบทแรก';$('done').hidden=false;show()};
 const autos=q=>q.n.forEach(n=>{if(!n.mine){sound(n.m,n.d*60/bpm());light(n.m,n.h,300)}});
-const press=(m,src)=>{ // src: 'mic' = เสียงมาจากเปียโนจริง
+const press=(m,src,vel)=>{ // src: 'mic' = เสียงมาจากเปียโนจริง, 'midi' = คีย์บอร์ด USB
 if(mode=='listen'&&run)return;
-if(src=='mic'){const c=mode=='wait'?steps[idx]?.n.filter(n=>n.mine&&!n.hit):notes.filter(n=>n.mine&&!n.hit&&Math.abs(n.t-t)<.5);const f=c?.find(n=>n.m%12==m%12);if(f)m=f.m;else while(m<lo)m+=12;while(m>hi)m-=12}else sound(m);
+if(src=='mic'){const c=mode=='wait'?steps[idx]?.n.filter(n=>n.mine&&!n.hit):notes.filter(n=>n.mine&&!n.hit&&Math.abs(n.t-t)<.5);const f=c?.find(n=>n.m%12==m%12);if(f)m=f.m;else while(m<lo)m+=12;while(m>hi)m-=12}else if(src!='midi'||ac?.state=='running')sound(m,0,vel);
 let good=null;
-if(!ended&&mode=='wait'&&steps[idx]){const q=steps[idx],n=q.n.find(n=>n.mine&&!n.hit&&n.m==m);if(n){good=n;run=true;n.hit=1;n.e.classList.add('hit');if(q.n.every(n=>n.hit||!n.mine)){autos(q);if(!dirty)clean++;dirty=false;idx++;if(idx>=steps.length)setTimeout(()=>idx>=steps.length&&!ended&&finish(),700)}show()}else if(!q.n.some(n=>n.m==m)){dirty=true;wrong++}else good=q.n[0]}
+if(!ended&&mode=='wait'&&steps[idx]){const q=steps[idx],n=q.n.find(n=>n.mine&&!n.hit&&n.m==m);if(n){good=n;run=true;n.hit=1;n.e.classList.add('hit');if(q.n.every(n=>n.hit||!n.mine)){autos(q);if(!dirty)clean++;dirty=false;idx++;if(idx>=steps.length)setTimeout(()=>idx>=steps.length&&!ended&&finish(),700)}show()}else if(!q.n.some(n=>n.m==m)){dirty=true;wrong++;if(src=='midi'){const n=q.n.find(n=>n.mine&&!n.hit&&n.m%12==m%12);if(n){const o=(n.m-m)/12;$('hint').textContent=`ชื่อโน้ตถูกแล้ว แต่ต้อง${o>0?'สูง':'ต่ำ'}กว่านี้ ${Math.abs(o)} อ็อกเทฟ ถ้าเพี้ยนทุกโน้ตให้เช็กปุ่ม OCTAVE บนคีย์บอร์ด`}}}else good=q.n[0]}
 else if(!ended&&mode=='beat'&&run&&t>-.5){const n=notes.filter(n=>n.mine&&!n.hit&&n.m==m&&Math.abs(n.t-t)<.42).sort((a,b)=>Math.abs(a.t-t)-Math.abs(b.t-t))[0];if(n){good=n;n.hit=1;n.e.classList.add('hit')}else wrong++}
 else good={h:m<60?'l':'r'};
 if(good)light(m,good.h,src=='mic'?250:0);else if(K[m]){K[m].classList.add('bad');setTimeout(()=>K[m]?.classList.remove('bad'),250)}};
@@ -237,7 +238,19 @@ const an=ac.createAnalyser();an.fftSize=2048;ac.createMediaStreamSource(ms).conn
 mt=setInterval(()=>{an.getFloatTimeDomainData(b);let e=0;for(const v of b)e+=v*v;e=Math.sqrt(e/2048);if(e>low*1.6&&e>.012)armed=true;low=Math.min(e,low*1.02+1e-4);if(e<.008){cur=prev=0;armed=true;return}
 const f=pitch(b,ac.sampleRate);if(!f)return;const m=Math.round(69+12*Math.log2(f/440));same=m==prev?same+1:0;prev=m;if(same>=1&&(m!=cur||armed)){cur=m;armed=false;low=e;if(!(mode=='listen'&&run)){$('hint').textContent='ไมค์กำลังฟังอยู่ ได้ยินโน้ต '+SOL[m%12];press(m,'mic')}}},40)};
 
+// ---- คีย์บอร์ด USB-MIDI ----
+let ma=null,ped=false;const sus=new Set(),MN=()=>[...(ma?.inputs.values()||[])].filter(i=>i.state!='disconnected');
+const midiSay=()=>{const a=MN();$('midi').setAttribute('aria-pressed',!!a.length);$('hint').textContent=a.length?`ต่อกับ ${a[0].name||'คีย์บอร์ด MIDI'} แล้ว${ac?.state=='running'?'':' คลิกที่หน้าเว็บหนึ่งครั้งเพื่อเปิดเสียง'} โดกลางของคีย์บอร์ด 61 คีย์คือโดตัวที่ 3 จากซ้าย`:'ยังไม่พบคีย์บอร์ด เสียบสาย USB แล้วรอสักครู่ ระบบจะเจอเอง ถ้าไม่เจอให้ปิดโปรแกรมดนตรีอื่นที่ใช้คีย์บอร์ดอยู่'};
+const onMidi=e=>{const[s,a,b]=e.data,c=s&240;if(c==144&&b){sus.delete(a);press(a,'midi',b/127)}else if(c==128||c==144){K[a]?.classList.remove('on');if(ped)sus.add(a);else quiet(a)}else if(c==176&&a==64){ped=b>=64;if(!ped){sus.forEach(quiet);sus.clear()}}};
+const bind=()=>{MN().forEach(i=>i.onmidimessage=onMidi);if(MN().length&&ms)micOff();midiSay()};
+const midiOn=async()=>{if(!navigator.requestMIDIAccess){$('hint').textContent='เบราว์เซอร์นี้ไม่รองรับ MIDI ให้ใช้ Chrome หรือ Edge บนคอม';return}
+if(!ma)try{ma=await navigator.requestMIDIAccess();ma.onstatechange=bind}catch{$('hint').textContent='เปิด MIDI ไม่ได้ในหน้านี้ ให้เปิด 69tisumi69.github.io/piano-from-zero ใน Chrome หรือ Edge แล้วกดอนุญาต MIDI';return}
+bind()};
+$('midi').onclick=()=>{wake();midiOn()};
+addEventListener('pointerdown',()=>{if(ma&&ac?.state!='running'){wake();setTimeout(midiSay,200)}});
+
 $('hint').textContent=HINT;lab();open(S.i);document.fonts?.ready.then(staff);requestAnimationFrame(n=>{last=n;frame(n)});
+navigator.permissions?.query({name:'midi'}).then(p=>p.state=='granted'&&midiOn()).catch(()=>{});
 }
 </script>
 </body></html>
