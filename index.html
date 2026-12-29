@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>เปียโนจากศูนย์</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8f1230"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="เปียโนจากศูนย์">
 <meta name="claude:search" content="Thai piano and keyboard course for complete beginners, with 18 lessons, each split into small guided steps, from learning the five fingers to playing with both hands. Notes fall toward an on-screen piano that waits for the right key, draws a hand on the keys to show finger placement, with optional sheet music, and keeps stars. Played by touch, mouse, computer keyboard USB MIDI keyboard with keys the player can remap, or by listening to a real instrument. People can add their own songs from chords, typed notes or a MIDI file. Falling-notes piano trainer in crimson, yellow and sky blue.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Mitr:wght@500;600&family=Noto+Music&display=swap">
 <style>
@@ -9,9 +11,9 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Mitr,Anuphan,sans-serif;font-weight:600;line-height:1.25;margin:0}p{margin:0}
-.wrap{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(16px,3vw,env(safe-area-inset-left),env(safe-area-inset-right))}
 button,select,input{font:inherit;color:inherit}
-button,select{min-height:44px;border-radius:10px;border:0;padding:6px 16px;cursor:pointer}
+button,select{min-height:44px;border-radius:10px;border:0;padding:6px 16px;cursor:pointer;touch-action:manipulation}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--l);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -51,7 +53,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .hd .hf,.hd .he{display:none}.hd .hot .hf{display:block}.hd .hot .he{display:block;fill:none;stroke:#2a0c14;stroke-width:2.2}.hd .hot .cr{stroke:#2a0c1455}.hd .hot .nl{fill:#fff;stroke:#2a0c14}
 .hd text{font-family:Mitr,Anuphan,sans-serif;font-weight:600;text-anchor:middle;dominant-baseline:central}.hd .nu{stroke:#fff;stroke-width:4;paint-order:stroke;stroke-linejoin:round}.hd .na{fill:#2a0c14}.hd .tip .na{display:none;stroke:var(--c);stroke-width:4;paint-order:stroke;stroke-linejoin:round}.hd .hot .na{display:block}.hd .si{fill:#a81a3c}
 .hand .hd .nu{stroke:none}.hand .hd .tip .na{display:block;stroke:none}
-#keys{position:relative;height:clamp(180px,30vh,260px);background:#1b0b10;touch-action:none;user-select:none;-webkit-user-select:none}
+#keys{position:relative;height:clamp(180px,30vh,260px);background:#1b0b10;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #keys u{position:absolute;top:0;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;text-align:center;line-height:1.2}
 #keys .w{height:100%;background:linear-gradient(#f1eded,#fff 18%);border:1px solid #b9a9ad;border-top:0;border-radius:0 0 7px 7px;color:#2a0c14;font-size:15px;font-weight:600;padding-bottom:8px}
 #keys .k{height:61%;z-index:2;background:linear-gradient(90deg,#3b3034,#17090d 22% 80%,#000);border-radius:0 0 5px 5px;color:#fff;font-size:13px;padding-bottom:5px}
@@ -67,16 +69,32 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .ctl select{background:var(--deep)}.ctl option{background:#5f0a20;color:#fff}.ctl label{display:flex;gap:8px;align-items:center;min-height:44px}input[type=range]{width:120px;accent-color:var(--r);height:44px}
 .more{margin-top:6px}.more summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:600}.more .ctl{margin-top:4px}
 #hint{margin-top:10px;min-height:1.6em}
+.short #keys .k{height:52%}.short #keys .w .nm{top:54%}.short:not(.wide) #keys .w .nm small{display:none}
+#fs{background:var(--deep)}@media(hover:none),(max-width:900px){#fs{background:var(--r);color:#2a0c14;font-weight:600}}
+@media(max-width:600px){#sts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#sts li{flex:none}.top h1{font-size:22px;flex:1 1 100%}.top select{flex:1}}
+@media(max-height:500px){#staff{height:80px}#lane{height:70px}#keys{height:150px}}
+/* โหมดเต็มจอ: ทุกอย่างพอดีจอ ไม่ต้องเลื่อน */
+#bar,#tip{display:none}.full{overflow:hidden}
+.full .stage{position:fixed;inset:0;height:100dvh;z-index:50;border-radius:0;box-shadow:none;display:flex;flex-direction:column;background:#3a0614;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.full #bar{display:flex;gap:8px;align-items:center;padding:6px 8px;background:var(--felt);color:#fff}#bar button,#bar select{background:var(--deep);padding-inline:12px;white-space:nowrap}#bar option{background:#5f0a20;color:#fff}#bar #go2{background:var(--r);color:#2a0c14;font-weight:600;min-width:88px}
+#bt{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bar span:empty{flex:1}
+.full .sheet{background:#fff;flex:none}.full .view{flex:1;min-height:0}.full .scr{height:100%;overflow-y:hidden}.full #inn{height:100%;display:flex;flex-direction:column}.full #lane{flex:1;height:auto;min-height:0}.full #names,.full #keys,.full #deck{flex:none}
+.full #keys{height:clamp(150px,34vh,340px)}
+.full #tip:not([hidden]){display:flex;position:absolute;inset:0;z-index:6;background:#3a0614f7;color:#fff;overflow:auto;padding:16px}#tip>div{margin:auto;max-width:620px;width:100%}#tip h2{font-size:22px;margin-bottom:8px}#tip ol{margin:0 0 10px;padding-left:1.4em}#tip li{margin-bottom:4px}#tip li::marker{color:var(--r);font-weight:600}#tip p{color:#ffe9a8;margin-bottom:14px}#tip button{background:var(--r);color:#2a0c14;font-weight:600;min-width:140px}
+@media(max-width:640px){.full #bt{visibility:hidden;flex:1 1 0}}
+@media(max-height:500px){.full .stage{display:grid;grid-template:"b s" 64px "v v" minmax(0,1fr)/minmax(0,1fr) auto}.full #bar{grid-area:b}.full .sheet{grid-area:s;padding:2px 8px;width:min(36vw,280px)}.full #staff{height:60px}.full .view{grid-area:v}.full #say{top:4px}.full #say span{font-size:14px;padding:2px 10px}.full #keys{height:clamp(130px,44vh,190px)}#done{gap:4px}#done h2{font-size:20px}}
 </style>
 <section id="play"><div class="wrap">
-<div class="top"><h1>เปียโนจากศูนย์</h1><select id="pick" aria-label="เลือกบทเรียน"></select></div>
+<div class="top"><h1>เปียโนจากศูนย์</h1><select id="pick" aria-label="เลือกบทเรียน"></select><button id="fs">ฝึกเต็มจอ</button></div>
 <ol id="sts" aria-label="ขั้นฝึกของบทนี้"></ol>
 <div id="coach"><div><h2 id="ct"></h2><p id="goal"></p></div><div><ol id="ch"></ol><details id="cf"><summary>ถ้ายังทำไม่ได้</summary><p></p></details></div></div>
 <div class="stage">
+<div id="bar"><button id="fx" aria-label="ออกจากเต็มจอ">✕</button><span id="bt"></span><button id="bh">วิธีทำ</button><select id="bm" aria-label="โหมดฝึก"><option value="listen">ฟังก่อน</option><option value="wait">ทีละโน้ต</option><option value="beat">ตามจังหวะ</option></select><button id="go2">เริ่มฝึก</button></div>
 <div class="sheet"><svg id="staff" viewBox="0 0 520 128" role="img" aria-label="โน้ตบนบรรทัดห้าเส้น"></svg></div>
 <div class="view"><div class="scr"><div id="inn"><div id="lane"><div id="roll"></div></div>
 <div id="names" aria-hidden="true"></div><div id="keys" aria-label="คีย์บอร์ดเปียโน"></div><div id="deck"></div><svg id="hs" aria-hidden="true"></svg></div></div>
 <div id="say"><span></span></div><p id="live" class="sr" aria-live="polite"></p>
+<div id="tip" hidden><div><h2></h2><ol></ol><p></p><button>เข้าใจแล้ว</button></div></div>
 <div id="done" hidden><p id="stars"></p><h2 id="dh"></h2><p id="dp"></p><div><button id="again">เล่นอีกครั้ง</button><button id="nextb" class="main">บทถัดไป</button></div></div></div>
 </div>
 <div class="ctl">
@@ -313,7 +331,7 @@ const save=()=>{try{localStorage.setItem('piano0',JSON.stringify(S));return true
 
 // ---- เสียง ----
 let ac,wave,bus;const vox={};
-const wake=()=>{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();wave=ac.createPeriodicWave(new Float32Array(9),new Float32Array([0,1,.5,.28,.16,.09,.06,.03,.02]));bus=ac.createDynamicsCompressor();bus.connect(ac.destination)}if(ac.state!='running')ac.resume().catch(()=>{})};
+const wake=()=>{if(!ac){try{navigator.audioSession.type='playback'}catch{}ac=new(window.AudioContext||webkitAudioContext)();wave=ac.createPeriodicWave(new Float32Array(9),new Float32Array([0,1,.5,.28,.16,.09,.06,.03,.02]));bus=ac.createDynamicsCompressor();bus.connect(ac.destination)}if(ac.state!='running')ac.resume().catch(()=>{})};
 const sound=(m,dur,v=.8)=>{const a=.08+.3*v*v;wake();quiet(m);const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),hz=440*2**((m-69)/12);
 o.setPeriodicWave(wave);o.frequency.value=hz;f.type='lowpass';f.frequency.setValueAtTime(hz*9,t);f.frequency.exponentialRampToValueAtTime(hz*2.5,t+1.2);
 g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.005);g.gain.exponentialRampToValueAtTime(a*.38,t+.35);g.gain.exponentialRampToValueAtTime(.0008,t+4);
@@ -324,7 +342,7 @@ const tick=hi=>{wake();const t=ac.currentTime,o=ac.createOscillator(),g=ac.creat
 // ---- คีย์บอร์ด ----
 const PC={KeyZ:48,KeyS:49,KeyX:50,KeyD:51,KeyC:52,KeyV:53,KeyG:54,KeyB:55,KeyH:56,KeyN:57,KeyJ:58,KeyM:59,KeyQ:60,Digit2:61,KeyW:62,Digit3:63,KeyE:64,KeyR:65,Digit5:66,KeyT:67,Digit6:68,KeyY:69,Digit7:70,KeyU:71,KeyI:72};const PMAP=()=>S.pc||PC,SYM={Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',BracketLeft:'[',BracketRight:']',Backslash:'\\',Minus:'-',Equal:'=',Backquote:'`',Enter:'↵',ShiftLeft:'⇧',ShiftRight:'⇧'},cname=c=>SYM[c]||c.replace(/^(Key|Digit)/,'').replace('Numpad','N').replace('Arrow','').slice(0,3);
 let edit=null;
-let lo,hi,geo={},K={},WW=1,HW=0,KH=0,DK=0;
+const full=()=>document.body.classList.contains('full'),UM=()=>full()?78:62;let trim=false,NR=.625;let lo,hi,geo={},K={},WW=1,HW=0,KH=0,DK=0;
 // มือที่วางบนคีย์จริง: HP = ตำแหน่งปลายนิ้วตอนนี้, HT = ตำแหน่งเป้าหมาย
 const HP={l:null,r:null},HT={l:null,r:null},still=matchMedia('(prefers-reduced-motion:reduce)').matches;let HOT={l:{},r:{}};
 const FN=['','โป้ง','ชี้','กลาง','นาง','ก้อย'];
@@ -360,17 +378,19 @@ const t=TP[f-1],n=card?26:U<34?(hh?17:14):hh?24:19;t.setAttribute('class',hh?'ti
 if(card){const x=P[f].x-dir*(f==1?4:0);put(t.children[0],x,P[f].y-36,n);put(t.children[1],x,P[f].y-13,14)}
 else{put(t.children[0],P[f].x,P[f].y-n*.55,n);const c=at(f==1?.42:.5);put(t.children[1],c.x,c.y,U<34?12:15)}}
 put(PM[0],cx+dir*U*.02,ky+U*1.02,U*.62);put(PM[1],cx+dir*U*.02,ky+U*1.52,U>40?14:.1)};
-const size=()=>{HW=$('inn').clientWidth;const X=HW*WW/100;document.body.classList.toggle('wide',X>=56);$('deck').style.setProperty('--dk',Math.round(Math.max(96,Math.min(215,Math.min(62,X)*3.5,innerHeight*.26)))+'px');KH=$('keys').clientHeight;DK=$('deck').clientHeight;$('hs').setAttribute('height',KH+DK);HP.l=HP.r=null;aim()};
-const nameEnd=()=>Math.min(KH-24,KH*.625+(HW*WW/100>=56?42:56));
+const size=()=>{HW=$('inn').clientWidth;const X=HW*WW/100;document.body.classList.toggle('wide',X>=56);const low=innerHeight<=500;$('deck').style.setProperty('--dk',Math.round(low?Math.max(52,innerHeight*.17):Math.max(96,Math.min(270,Math.min(UM(),X)*3.5,innerHeight*(full()?.24:.26))))+'px');KH=$('keys').clientHeight;NR=KH<200?.54:.625;document.body.classList.toggle('short',KH<200);DK=$('deck').clientHeight;$('hs').setAttribute('height',KH+DK);HP.l=HP.r=null;aim()};
+const nameEnd=()=>Math.min(KH-24,KH*NR+(HW*WW/100>=56?42:56));
 const aim=()=>{for(const h of['l','r']){HOT[h]={};HT[h]=null;if(edit!==null||!steps.length||ended)continue;const ok=n=>n.h==h&&(n.mine||mode=='listen');let j=steps.findIndex((q,i)=>i>=idx&&q.n.some(ok));if(j<0)j=steps.findLastIndex(q=>q.n.some(ok));if(j<0)continue;
 const X=HW*WW/100,at={},top=nameEnd(),av=KH-top;steps[j].n.filter(ok).forEach(n=>{const g=geo[n.m],b=BLK.includes(n.m%12);at[n.f]={x:(g[0]+g[1]/2)*HW/100,b};if(j==idx&&!n.hit)HOT[h][n.f]=1});
 const fs=Object.keys(at).map(Number).sort(),dir=h=='r'?1:-1,T={};for(let f=1;f<=5;f++){let x;if(at[f])x=at[f].x;else{const a=fs.filter(k=>k<f).pop(),c=fs.find(k=>k>f);if(a&&c)x=at[a].x+(at[c].x-at[a].x)*(f-a)/(c-a);else{const k=a||c,g0=at[k].b?at[k].x+dir*X/2*(f>k?1:-1)-dir*X*(f>k?1:-1):at[k].x;x=g0+dir*(f-k)*X}}T[f]={x,y:at[f]?.b?KH*.42:top+av*[0,.66,.1,0,.1,.36][f]}}HT[h]=T}};
 const paint=dt=>{for(const h of['l','r']){const g=$('hg'+h),T=HT[h];g.style.display=T?'':'none';if(!T){HP[h]=null;continue}
 let P=HP[h];if(!P){P=HP[h]={};for(let f=1;f<=5;f++)P[f]={...T[f]}}const k=still?1:Math.min(1,dt*14);for(let f=1;f<=5;f++){P[f].x+=(T[f].x-P[f].x)*k;P[f].y+=(T[f].y-P[f].y)*k}
-{const U=Math.min(62,HW*WW/100);drawHand(g,P,U,h=='r'?1:-1,nameEnd()+U*2.1,HOT[h])}}};
-const build=()=>{const x=L[S.i],ms=x.u?[x.lo,x.hi]:x.n.map(n=>n.m);lo=12*Math.floor(Math.min(...ms)/12);hi=12*Math.ceil(Math.max(...ms)/12);if(hi==lo)hi+=12;if(edit!==null){lo=Math.min(lo,48);hi=Math.max(hi,72)}const PN=Object.fromEntries(Object.entries(PMAP()).map(([k,v])=>[v,cname(k)]));const W=[];for(let m=lo;m<=hi;m++)if(!BLK.includes(m%12))W.push(m);const w=100/W.length;let c=0,h='';geo={};
+{const U=Math.min(UM(),HW*WW/100);drawHand(g,P,U,h=='r'?1:-1,nameEnd()+U*2.1,HOT[h])}}};
+// จอแคบ: ตัดคีย์ที่บทนี้ไม่ใช้ออก คีย์ที่เหลือจะใหญ่ขึ้น
+const narrow=x=>{const a=12*Math.floor((x.lo??Math.min(...x.n.map(n=>n.m)))/12),z=12*Math.ceil((x.hi??Math.max(...x.n.map(n=>n.m)))/12);return z-a>12&&$('inn').parentNode.clientWidth/((z-a)/12*7+1)<40};
+const build=()=>{const x=L[S.i],ms=x.u?[x.lo,x.hi]:x.n.map(n=>n.m);lo=12*Math.floor(Math.min(...ms)/12);hi=12*Math.ceil(Math.max(...ms)/12);if(hi==lo)hi+=12;trim=narrow(x);if(trim&&edit===null){const a=Math.min(...ms),z=Math.max(...ms);lo=a-BLK.includes(a%12);hi=z+BLK.includes(z%12)}if(edit!==null){lo=Math.min(lo,48);hi=Math.max(hi,72)}const PN=Object.fromEntries(Object.entries(PMAP()).map(([k,v])=>[v,cname(k)]));const W=[];for(let m=lo;m<=hi;m++)if(!BLK.includes(m%12))W.push(m);const w=100/W.length;let c=0,h='';geo={};
 for(let m=lo;m<=hi;m++){const b=BLK.includes(m%12);geo[m]=b?[c*w-w*.3,w*.6]:[c++*w,w];h+=`<u class="${b?'k':'w'}" data-m="${m}" style="left:${geo[m][0]}%;width:${geo[m][1]}%"><small class="pc">${esc(PN[m]||'')}</small>${b?'':`<span class="nm">${SOL[m%12]}<small>${ABC[m%12]}</small></span>`}</u>`}
-$('inn').style.maxWidth=W.length*80+'px';$('inn').style.minWidth=W.length>15?W.length*24+'px':'';document.body.classList.toggle('dense',W.length>22&&edit===null);$('keys').innerHTML=h;K={};document.querySelectorAll('#keys u').forEach(u=>K[u.dataset.m]=u);
+$('inn').style.maxWidth=W.length*(full()?112:80)+'px';$('inn').style.minWidth=W.length>15?W.length*24+'px':'';document.body.classList.toggle('dense',W.length>22&&edit===null);$('keys').innerHTML=h;K={};document.querySelectorAll('#keys u').forEach(u=>K[u.dataset.m]=u);
 $('names').innerHTML=W.map((m,i)=>`<span data-n="${m}" style="left:${i*w}%;width:${w}%">${SOL[m%12]}</span>`).join('');WW=w;steps=[];size();
 $('lane').querySelectorAll('i').forEach(e=>e.remove());W.forEach((m,i)=>i&&$('lane').insertAdjacentHTML('afterbegin',`<i style="left:${i*w}%"></i>`))};
 const col=h=>h=='l'?'var(--l)':'var(--r)';
@@ -401,7 +421,7 @@ idx=0;wrong=0;clean=0;dirty=false;ended=false;t=mode=='wait'?-.6:-4;beat=-5;run=
 const say=s=>$('say').firstChild.textContent=s;
 const show=()=>{
 Object.values(K).forEach(u=>{u.classList.remove('next');u.querySelector('em')?.remove()});document.querySelectorAll('#roll .cur,#names .cur').forEach(e=>e.classList.remove('cur'));aim();
-$('go').textContent=run?'หยุดพัก':mode=='listen'?'ฟังเพลง':t>-.5?'เล่นต่อ':'เริ่มฝึก';
+$('go').textContent=$('go2').textContent=run?'หยุดพัก':mode=='listen'?'ฟังเพลง':t>-.5?'เล่นต่อ':'เริ่มฝึก';$('bm').value=mode;
 document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==mode));document.querySelectorAll('#hands button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h==hs));
 staff();const q=steps[idx];if(!q||ended||edit!==null){if(edit!==null)return;say('');$('say').hidden=true;return}$('say').hidden=false;
 const need=q.n.filter(n=>!n.hit&&(n.mine||mode=='listen'));
@@ -444,15 +464,23 @@ $('mylist').innerHTML=L.slice(BASE).map((x,i)=>`<li><button type="button" data-i
 $('pick').innerHTML=L.map((x,i)=>`<option value="${i}">${i<BASE?`บท ${i+1}: `:'เพลง: '}${esc(x.t)}</option>`).join('');$('pick').value=S.i};
 // การ์ดสอนของขั้นที่กำลังฝึก
 const coach=()=>{const x=L[S.i],u=U(),k=u[sn],P=S.stp[key()]||{};$('sts').hidden=!u.length;$('sts').innerHTML=u.map((y,j)=>`<li><button data-s="${j}" class="${P[j]?'ok':''}" aria-current="${j==sn?'step':'false'}" aria-label="ขั้น ${j+1} ${y.t}${P[j]?' ผ่านแล้ว':''}">${P[j]?'✓':j+1}</button></li>`).join('')+`<li><button data-s="${u.length}" aria-current="${k?'false':'step'}">เล่นทั้งบท</button></li>`;
-$('ct').hidden=!u.length;$('ct').textContent=k?`ขั้น ${sn+1} จาก ${u.length}: ${k.t}`:'เล่นทั้งบทเพื่อเก็บดาว';$('goal').textContent=x.g;$('goal').hidden=!!k&&sn>0;$('ch').hidden=!k;$('ch').innerHTML=k?k.d.map(y=>`<li>${y}</li>`).join(''):'';$('cf').hidden=!k;$('cf').lastElementChild.textContent=k?k.f:''};
-const open=(i,m,s)=>{S.i=i;const u=U();if(s===undefined){s=u.findIndex((_,j)=>!S.stp[key()]?.[j]);if(s<0)s=u.length}if(s!=sn||!m)$('cf').open=false;sn=s;const x=C();mode=m||x.m||'wait';hs='b';seg=0;save();{const c=CH_(),k=u[sn]?1:Math.ceil(x.end/c);$('segl').style.display=k>1?'':'none';$('seg').innerHTML='<option value="0">ทั้งเพลง</option>'+Array.from({length:k},(_,j)=>`<option value="${j+1}">ช่วง ${j+1}</option>`).join('')}$('pick').value=i;$('hands').style.display=x.two?'':'none';$('bpm').value=bpm();$('bv').textContent=bpm();coach();build();load();list()};
+$('ct').hidden=!u.length;$('ct').textContent=k?`ขั้น ${sn+1} จาก ${u.length}: ${k.t}`:'เล่นทั้งบทเพื่อเก็บดาว';$('goal').textContent=x.g;$('goal').hidden=!!k&&sn>0;$('ch').hidden=!k;$('ch').innerHTML=k?k.d.map(y=>`<li>${y}</li>`).join(''):'';$('cf').hidden=!k;$('cf').lastElementChild.textContent=k?k.f:'';
+$('bt').textContent=k?`${sn+1}/${u.length} ${k.t}`:x.t;const T=$('tip').firstElementChild.children;T[0].textContent=k?$('ct').textContent:x.t;T[1].innerHTML=$('ch').innerHTML;T[2].textContent=k?'ถ้ายังทำไม่ได้: '+k.f:x.g;const c=$('sts').querySelector('[aria-current=step]');if(c)$('sts').scrollLeft=c.offsetLeft-$('sts').offsetLeft-80};
+const open=(i,m,s)=>{S.i=i;const u=U();if(s===undefined){s=u.findIndex((_,j)=>!S.stp[key()]?.[j]);if(s<0)s=u.length}if(s!=sn||!m)$('cf').open=false;$('tip').hidden=!full()||s===sn&&!!m;sn=s;const x=C();mode=m||x.m||'wait';hs='b';seg=0;save();{const c=CH_(),k=u[sn]?1:Math.ceil(x.end/c);$('segl').style.display=k>1?'':'none';$('seg').innerHTML='<option value="0">ทั้งเพลง</option>'+Array.from({length:k},(_,j)=>`<option value="${j+1}">ช่วง ${j+1}</option>`).join('')}$('pick').value=i;$('hands').style.display=x.two?'':'none';$('bpm').value=bpm();$('bv').textContent=bpm();coach();build();load();list()};
 $('sts').onclick=e=>{const b=e.target.closest('button');if(b)open(S.i,undefined,+b.dataset.s)};
 $('pick').onchange=e=>open(+e.target.value);
 $('lessons').onclick=e=>{const b=e.target.closest('button');if(b){open(+b.dataset.i);$('play').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
 $('seg').onchange=e=>{seg=+e.target.value;load()};
 $('modes').onclick=e=>{const m=e.target.dataset.m;if(m){mode=m;load()}};$('hands').onclick=e=>{const h=e.target.dataset.h;if(h){hs=h;load()}};
 const toggle=()=>{wake();if(ended)load();run=!run;if(!run)Object.keys(vox).forEach(quiet);show()};
-$('go').onclick=toggle;$('again').onclick=()=>{load();toggle()};
+$('go').onclick=toggle;$('go2').onclick=()=>{$('tip').hidden=true;toggle()};$('bm').onchange=e=>{$('tip').hidden=true;mode=e.target.value;load()};$('bh').onclick=()=>{if(run)toggle();$('tip').hidden=!$('tip').hidden};$('tip').querySelector('button').onclick=()=>$('tip').hidden=true;
+// จัดคีย์ใหม่โดยไม่เสียตำแหน่งที่เล่นอยู่ (หมุนจอ เข้า/ออกเต็มจอ)
+const relay=()=>{const k=steps;build();steps=k;notes.forEach(n=>{const g=geo[n.m];n.e.style.left=`calc(${g[0]}% + 2px)`;n.e.style.width=`calc(${g[1]}% - 4px)`});size();if(!ended)show()};
+let lock=null;const awake=async()=>{try{lock=full()&&!document.hidden?await navigator.wakeLock?.request('screen'):(lock?.release(),null)}catch{}};document.addEventListener('visibilitychange',()=>full()&&awake());
+const setFull=on=>{if(on==full())return;document.body.classList.toggle('full',on);$('tip').hidden=!on;if(on)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});relay();awake();(on?$('go2'):$('fs')).focus({preventScroll:true})};
+$('fs').onclick=()=>{wake();if(edit!==null)editOn(false);setFull(true)};$('fx').onclick=()=>{if(run)toggle();setFull(false)};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){if(run)toggle();setFull(false)}});addEventListener('keydown',e=>{if(e.key=='Escape'&&full())setFull(false)});
+$('keys').addEventListener('contextmenu',e=>e.preventDefault());
+$('again').onclick=()=>{load();toggle()};
 $('nextb').onclick=()=>mode=='listen'?open(S.i,U()[sn]?.m||'wait',sn):U()[sn]?open(S.i,undefined,sn+1):open((S.i+1)%L.length);$('nextb').addEventListener('click',()=>$('play').scrollIntoView({behavior:still?'auto':'smooth'}));
 $('bpm').oninput=e=>{S.bpm[bkey()]=+e.target.value;$('bv').textContent=e.target.value;save()};
 const lab=()=>{const c=document.body.classList;c.toggle('nolabel',!S.lab);c.toggle('nohand',!S.hand);c.toggle('staffon',S.staff);for(const[i,k]of[['lab','lab'],['hnd','hand'],['stf','staff']])$(i).setAttribute('aria-pressed',S[k])};for(const[i,k]of[['lab','lab'],['hnd','hand'],['stf','staff']])$(i).onclick=()=>{S[k]=!S[k];save();lab();size();staff()};
@@ -475,9 +503,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&mode!
 const pitch=(b,sr)=>{const N=b.length>>1,mx=Math.min(N-1,Math.floor(sr/115)),mn=Math.floor(sr/1150),r=new Float32Array(mx+1);for(let k=0;k<=mx;k++){let a=0,m=0;for(let i=0;i<N;i++){a+=b[i]*b[i+k];m+=b[i]*b[i]+b[i+k]*b[i+k]}r[k]=m?2*a/m:0}
 let k=1;while(k<mx&&r[k]>0)k++;let top=0;for(let i=Math.max(k,mn);i<mx;i++)top=Math.max(top,r[i]);if(top<.8)return 0;for(let i=Math.max(k,mn);i<mx;i++)if(r[i]>top*.92&&r[i]>=r[i-1]&&r[i]>=r[i+1]){const d=(r[i-1]-r[i+1])/(2*(r[i-1]-2*r[i]+r[i+1])||1);return sr/(i+d)}return 0};
 window.__pitch=pitch;window.__L=L;window.__open=open;
-let ms=null,mt=0;const HINT=matchMedia('(hover:none)').matches?'แตะคีย์บนจอได้เลย กดพร้อมกันหลายนิ้วได้ หมุนจอแนวนอนคีย์จะใหญ่ขึ้น':'คลิกคีย์ หรือกดตัวอักษรที่เขียนไว้บนคีย์ แป้นพิมพ์ตั้งเป็นภาษาไทยก็เล่นได้ เว้นวรรค = เริ่ม/หยุด';
-const micOff=()=>{ms?.getTracks().forEach(x=>x.stop());ms=null;clearInterval(mt);$('mic').setAttribute('aria-pressed',false);$('hint').textContent=HINT};
-$('mic').onclick=async()=>{if(ms)return micOff();wake();try{ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch{$('hint').textContent='ใช้ไมค์ไม่ได้ในหน้านี้ ถ้าเพิ่งกดอนุญาตให้ลองกดปุ่มอีกครั้ง หรือเปิดหน้านี้ในเบราว์เซอร์บนคอม ระหว่างนี้กดคีย์บนจอแทนได้';return}
+let ms=null,mt=0;const HINT=matchMedia('(hover:none)').matches?'แตะคีย์บนจอได้เลย กดพร้อมกันหลายนิ้วได้ เพลงสองมือให้กด "ฝึกเต็มจอ" แล้วหมุนจอแนวนอน':'คลิกคีย์ หรือกดตัวอักษรที่เขียนไว้บนคีย์ แป้นพิมพ์ตั้งเป็นภาษาไทยก็เล่นได้ เว้นวรรค = เริ่ม/หยุด';
+const micOff=()=>{try{navigator.audioSession.type='playback'}catch{}ms?.getTracks().forEach(x=>x.stop());ms=null;clearInterval(mt);$('mic').setAttribute('aria-pressed',false);$('hint').textContent=HINT};
+$('mic').onclick=async()=>{if(ms)return micOff();wake();try{navigator.audioSession.type='play-and-record'}catch{}try{ms=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch{$('hint').textContent='ใช้ไมค์ไม่ได้ในหน้านี้ ถ้าเพิ่งกดอนุญาตให้ลองกดปุ่มอีกครั้ง หรือเปิดหน้านี้ในเบราว์เซอร์บนคอม ระหว่างนี้กดคีย์บนจอแทนได้';return}
 $('mic').setAttribute('aria-pressed',true);$('hint').textContent='ไมค์กำลังฟังอยู่ เล่นทีละโน้ตบนเปียโนจริง คอร์ดให้ไล่กดทีละตัว';
 const an=ac.createAnalyser();an.fftSize=2048;ac.createMediaStreamSource(ms).connect(an);const b=new Float32Array(2048);let prev=0,same=0,cur=0,low=0,armed=true;
 mt=setInterval(()=>{an.getFloatTimeDomainData(b);let e=0;for(const v of b)e+=v*v;e=Math.sqrt(e/2048);if(e>low*1.6&&e>.012)armed=true;low=Math.min(e,low*1.02+1e-4);if(e<.008){cur=prev=0;armed=true;return}
@@ -524,7 +552,7 @@ const conv=(ns,h,a,z)=>{const o={};ns.forEach(n=>{let m=n[2]+sh;const t=q(n[0]);
 const r=conv(R,0,60,84),b=conv(B,1,36,59);if(!r.length&&!b.length)return msg('แนวที่เลือกไม่มีโน้ต');add(MF.name,MF.bpm,[...r,...b],sh?`ย้ายคีย์จากไฟล์เดิม ${sh>0?'+':''}${sh} ครึ่งเสียงเพื่อให้กดง่ายขึ้น เริ่มจากฟังก่อน แล้วฝึกทีละช่วง`:'')};
 $('mylist').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i){open(+b.dataset.i);$('play').scrollIntoView();return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='ยืนยันลบ';return}const i=+b.dataset.del,cur=S.i,x=L[i];L.splice(i,1);S.my=S.my.filter(s=>s.id!=x.id);delete S.stars[x.id];delete S.bpm[x.id];if(cur==i)open(0);else{if(cur>i)S.i--;save();list()}msg(`ลบ "${x.t}" แล้ว`)};
 
-$('hint').textContent=HINT;open(S.i);lab();size();{const ro=new ResizeObserver(()=>{if($('inn').clientWidth!=HW||$('keys').clientHeight!=KH)size()});ro.observe($('inn'));ro.observe($('keys'))}document.fonts?.ready.then(staff);requestAnimationFrame(n=>{last=n;frame(n)});
+$('hint').textContent=HINT;open(S.i);lab();size();{const ro=new ResizeObserver(()=>{if(narrow(L[S.i])!=trim&&edit===null)relay();else if($('inn').clientWidth!=HW||$('keys').clientHeight!=KH)size()});addEventListener('resize',()=>size());ro.observe($('inn').parentNode);ro.observe($('inn'));ro.observe($('keys'))}document.fonts?.ready.then(staff);requestAnimationFrame(n=>{last=n;frame(n)});
 navigator.permissions?.query({name:'midi'}).then(p=>p.state=='granted'&&midiOn()).catch(()=>{});
 }
 </script>
