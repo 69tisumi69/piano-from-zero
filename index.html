@@ -28,7 +28,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .sheet svg{display:block;width:100%}#staff{height:128px}
 .hand svg{display:block;width:100%}
 @media(max-width:600px){#staff{height:104px}}
-#lane{position:relative;height:clamp(130px,22vh,210px);background:#3a0614;overflow:hidden}
+#lane{position:relative;height:clamp(120px,19vh,180px);background:#3a0614;overflow:hidden}
 #lane i{position:absolute;top:0;bottom:0;width:1px;background:#ffffff17}
 .view{position:relative}.scr{isolation:isolate;overflow-x:auto;background:#3a0614}
 #roll{position:absolute;inset:0;will-change:transform}
@@ -41,12 +41,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #done button{background:#fff;color:#2a0c14}#done .main{background:var(--r)}#done div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #inn{position:relative;margin:auto}
 #names{position:relative;height:8px;background:#d81e45}#names span{display:none;position:absolute;top:3px;height:26px;border-radius:7px;text-align:center;color:#fff;font:500 15px/26px Mitr,Anuphan,sans-serif;white-space:nowrap}#names .cur{background:var(--c);color:#2a0c14;font-weight:600}.nolabel #names span:not(.cur){visibility:hidden}
-#keys .w .nm{position:absolute;top:62.5%;left:0;right:0;font-size:16px;line-height:1.1}#keys .nm small{display:block}#keys .w .pc{position:absolute;top:6px;left:0;right:0}.nolabel #keys .nm{visibility:hidden}
+#keys .w .nm{position:absolute;top:62.5%;left:0;right:0;font-size:16px;line-height:1.1}#keys .nm small{display:block}.wide #keys .w .nm small{display:inline;margin-left:5px}#keys .w .pc{position:absolute;top:6px;left:0;right:0}.nolabel #keys .nm{visibility:hidden}
 @media(max-width:600px){#keys .w .nm{font-size:13px;letter-spacing:-.03em}#keys .w .nm small{display:block}}
 #deck{height:var(--dk,120px);background:#5f0a20}#hs{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;z-index:3;overflow:hidden}.nohand #hs{display:none}.nohand #deck{height:0}
-.hd path{stroke-linejoin:round;stroke-linecap:round}.hd .ol{fill:#f2bd9b;stroke:#6b2f22;stroke-width:2}.hd .pm{fill:#f2bd9b}.hd .cr{fill:none;stroke:#b9735a;stroke-width:1.5}.hd .nl{fill:#fde6dc;stroke:#c98a74;stroke-width:1}
-.hd .hot .ol{fill:var(--c);stroke:#2a0c14;stroke-width:3}.hd .hot .cr{stroke:#2a0c1466}.hd .hot .nl{fill:#fff;stroke:#2a0c14}
-.hd text{font-family:Mitr,Anuphan,sans-serif;font-weight:600;text-anchor:middle;dominant-baseline:central;fill:#2a0c14;stroke:#f2bd9b;stroke-width:3;paint-order:stroke;stroke-linejoin:round}.hd .hot text{stroke:var(--c)}
+.hd path{stroke-linejoin:round;stroke-linecap:round}.hd .sh{fill:#f9b39c}.hd .li{fill:#fdd3c6}.hd .ol{fill:none;stroke:#c9735c;stroke-width:1.6}.hd .cr{fill:none;stroke:#dc937e;stroke-width:1.3}.hd .nl{fill:#fff0ea;stroke:#e39c87;stroke-width:1.2}
+.hd .hf,.hd .he{display:none}.hd .hot .hf{display:block}.hd .hot .he{display:block;fill:none;stroke:#2a0c14;stroke-width:2.2}.hd .hot .cr{stroke:#2a0c1455}.hd .hot .nl{fill:#fff;stroke:#2a0c14}
+.hd text{font-family:Mitr,Anuphan,sans-serif;font-weight:600;text-anchor:middle;dominant-baseline:central}.hd .nu{stroke:#fff;stroke-width:4;paint-order:stroke;stroke-linejoin:round}.hd .na{fill:#2a0c14}.hd .tip .na{display:none;stroke:var(--c);stroke-width:4;paint-order:stroke;stroke-linejoin:round}.hd .hot .na{display:block}.hd .si{fill:#a81a3c}
+.hand .hd .nu{stroke:none}.hand .hd .tip .na{display:block;stroke:none}
 #keys{position:relative;height:clamp(180px,30vh,260px);background:#1b0b10;touch-action:none;user-select:none;-webkit-user-select:none}
 #keys u{position:absolute;top:0;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;text-align:center;line-height:1.2}
 #keys .w{height:100%;background:linear-gradient(#f1eded,#fff 18%);border:1px solid #b9a9ad;border-top:0;border-radius:0 0 7px 7px;color:#2a0c14;font-size:15px;font-weight:600;padding-bottom:8px}
@@ -129,13 +130,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <style>
 .how{background:var(--r);color:#2a0c14;padding-block:40px}
 .how .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px 48px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:340px;margin-top:12px}.pair svg{width:100%}.pair p{text-align:center;font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:400px;margin-top:12px}.pair svg{width:100%}.pair p{text-align:center;font-weight:600}
 .how h3{font-size:20px;margin-bottom:8px}.how li{margin-bottom:6px}.how ul{padding-left:1.2em;margin:0}
 .day{display:flex;gap:4px;margin-bottom:20px}.day div{background:#8f1230;color:#fff;padding:10px;border-radius:8px;line-height:1.35;font-size:15px}.day b{display:block;font:600 22px Mitr}
 .plan{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.plan dt{font-weight:600}.plan dd{margin:0}
 </style>
 <section class="how"><div class="wrap"><h2>ฝึกอย่างไรให้เล่นเป็น</h2><div class="g">
-<div><h3>นิ้วทุกนิ้วมีเลข</h3><p>โป้ง 1 ชี้ 2 กลาง 3 นาง 4 ก้อย 5 เหมือนกันทั้งสองมือ รูปมือบนคีย์จะวางนิ้วให้ดูว่าอยู่คีย์ไหน นิ้วที่มีสีคือนิ้วที่ต้องกด</p><div class="pair"><div><div class="hand" id="gl"></div><p>มือซ้าย</p></div><div><div class="hand" id="gr"></div><p>มือขวา</p></div></div></div>
+<div><h3>นิ้วทุกนิ้วมีเลข</h3><p>โป้ง 1 ชี้ 2 กลาง 3 นาง 4 ก้อย 5 เหมือนกันทั้งสองมือ รูปมือบนคีย์จะวางนิ้วให้ดูว่าอยู่คีย์ไหน นิ้วที่มีสีคือนิ้วที่ต้องกด</p><div class="pair"><div><div class="hand" id="gl"></div></div><div><div class="hand" id="gr"></div></div></div></div>
 <div><h3>ท่านั่งและมือ</h3><ul><li>นั่งครึ่งเก้าอี้ด้านหน้า หลังตรง ศอกสูงใกล้เคียงคีย์</li><li>โค้งนิ้วเหมือนถือลูกบอล กดด้วยปลายนิ้ว</li><li>ไหล่กับข้อมือผ่อนคลาย ถ้าเจ็บหรือเกร็งให้หยุดพัก</li><li>ตามองจอมากกว่ามองมือ ให้นิ้วจำตำแหน่งเอง</li></ul></div>
 <div><h3>วันละ 15 นาที</h3><div class="day"><div style="flex:3"><b>3</b>ทวนบทเก่า</div><div style="flex:7"><b>7</b>บทใหม่ช้าๆ</div><div style="flex:5"><b>5</b>เพลงที่ชอบ</div></div>
 <dl class="plan"><dt>สัปดาห์ 1</dt><dd>บท 1–4 รู้จักโน้ตและจังหวะ</dd><dt>สัปดาห์ 2</dt><dd>บท 5–7 เล่นเพลงแรกมือเดียว</dd><dt>สัปดาห์ 3</dt><dd>บท 8–10 สเกล มือซ้าย คอร์ด</dd><dt>สัปดาห์ 4</dt><dd>บท 11–12 เล่นสองมือ</dd></dl></div>
@@ -189,37 +190,46 @@ let lo,hi,geo={},K={},WW=1,HW=0,KH=0,DK=0;
 // มือที่วางบนคีย์จริง: HP = ตำแหน่งปลายนิ้วตอนนี้, HT = ตำแหน่งเป้าหมาย
 const HP={l:null,r:null},HT={l:null,r:null},still=matchMedia('(prefers-reduced-motion:reduce)').matches;let HOT={l:{},r:{}};
 const FN=['','โป้ง','ชี้','กลาง','นาง','ก้อย'];
-const handSVG=()=>`<path class="ol"/>${[1,2,3,4,5].map(f=>`<g class="fg"><path class="ol"/><path class="cr"/><path class="nl"/></g>`).join('')}<path class="pm"/><path class="cr"/>${[1,2,3,4,5].map(f=>`<g class="tip"><text>${f}</text><text>${FN[f]}</text></g>`).join('')}`;
-$('hs').innerHTML=['l','r'].map(h=>`<g id="hg${h}" class="hd" style="--c:var(--${h})">${handSVG()}</g>`).join('');
+const FC=['','#d92f6e','#14854a','#5b45a8','#74502a','#c9600a'];
+const handSVG=(id,h)=>`<defs><clipPath id="${id}c"><path/></clipPath>${[1,2,3,4,5].map(f=>`<linearGradient id="${id}g${f}" gradientUnits="userSpaceOnUse"><stop offset=".55" stop-color="var(--c)"/><stop offset="1" stop-color="var(--c)" stop-opacity="0"/></linearGradient>`).join('')}</defs><path class="sh"/><g clip-path="url(#${id}c)"><path class="li"/></g><path class="ol"/>${[1,2,3,4,5].map(f=>`<g class="fg"><path class="hf" fill="url(#${id}g${f})"/><path class="he"/><path class="cr"/><path class="nl"/></g>`).join('')}<g class="palm"><text class="si">${h=='r'?'RH':'LH'}</text><text class="na">${h=='r'?'มือขวา':'มือซ้าย'}</text></g>${[1,2,3,4,5].map(f=>`<g class="tip"><text class="nu" fill="${FC[f]}">${f}</text><text class="na">${FN[f]}</text></g>`).join('')}`;
+$('hs').innerHTML=['l','r'].map(h=>`<g id="hg${h}" class="hd" style="--c:var(--${h})">${handSVG('m'+h,h)}</g>`).join('');
 // เส้นโค้งเรียบผ่านทุกจุด (Catmull-Rom)
 const curve=(q,z)=>{const n=q.length,a=i=>z?q[(i+n)%n]:q[Math.max(0,Math.min(n-1,i))],s=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);let d='M'+s(q[0]);for(let i=0;i<(z?n:n-1);i++){const[A,B,C,D]=[a(i-1),a(i),a(i+1),a(i+2)];d+=`C${s([B[0]+(C[0]-A[0])/6,B[1]+(C[1]-A[1])/6])} ${s([C[0]-(D[0]-B[0])/6,C[1]-(D[1]-B[1])/6])} ${s(C)}`}return d+(z?'Z':'')};
-// วาดมือจากปลายนิ้ว P[1..5] (จุดบนสุดของนิ้ว), U = ขนาดมือ, ky = แนวโคนนิ้ว, by = ขอบล่าง
-const FW=[0,.37,.31,.325,.31,.265],PROF=[[0,1.12],[.22,1.02],[.42,1.04],[.54,1.08],[.7,.96],[.84,.98]];
-const drawHand=(g,P,U,dir,ky,by,hot)=>{const c=g.children,cx=(P[2].x+P[3].x+P[4].x+P[5].x)/4-dir*U*.22,D=(e,q,z)=>e.setAttribute('d',curve(q,z)),KY=[0,0,.05,0,.08,.27];
-const palm=e=>[[cx-dir*U*(1.52-e),ky+U*.1],[cx-dir*U*.6,ky-U*.06+U*e],[cx+dir*U*.5,ky+U*e],[cx+dir*U*(1.45-e),ky+U*.3],[cx+dir*U*(1.62-e),ky+U*1.1],[cx+dir*U*(1.3-e),ky+U*2.5],[cx+dir*U*(1.1-e),Math.max(by,ky+U*3)+20],[cx-dir*U*(1.1-e),Math.max(by,ky+U*3)+20],[cx-dir*U*(1.35-e),ky+U*2.3],[cx-dir*U*(1.6-e),ky+U*1.1]];
-
-// โป้งยาวแค่สองข้อ นับจากข้อโคน M ส่วนที่เหลือเป็นเนื้อฝ่ามือกับง่ามนิ้ว
-const tw=U*FW[1],TT=[P[1].x,P[1].y+tw],RT=[cx-dir*U*.75,ky+U*1.75],tl=Math.hypot(RT[0]-TT[0],RT[1]-TT[1])||1,ux=(RT[0]-TT[0])/tl,uy=(RT[1]-TT[1])/tl,ML=Math.min(U*1.2,tl*.62),M=[TT[0]+ux*ML,TT[1]+uy*ML];
-const web=e=>{const h=tw*1.12-e,a=[M[0]+dir*uy*h,M[1]-dir*ux*h],b=[M[0]-dir*uy*h,M[1]+dir*ux*h],I=[cx-dir*U*1.4,ky+U*.3+e];return[[cx-dir*U*.9,ky+U*.5],I,[(I[0]+a[0])/2+dir*U*.12,(I[1]+a[1])/2+U*.16+e],a,[M[0]-ux*tw*.25,M[1]-uy*tw*.25],b,[cx-dir*(U*1.5-e),ky+U*2.35],[cx-dir*(U*1.12-e),Math.max(by,ky+U*3)+20],[cx,ky+U*2.4]].reverse()};
-c[0].setAttribute('d',curve(palm(0),1)+curve(web(0),1));c[6].setAttribute('d',curve(palm(.05),1)+curve(web(1.6),1));
-let d='';for(let f=2;f<=5;f++){const x=cx+dir*(f-3.5)*U*.78,y=ky+U*(KY[f]+.32);d+=curve([[x-U*.17,y],[x,y-U*.07],[x+U*.17,y]])}c[7].setAttribute('d',d);
-for(let f=1;f<=5;f++){const w=U*FW[f],th=f==1,T=[P[f].x,P[f].y+w],B=th?M:[cx+dir*(f-3.5)*U*.78,ky+U*(KY[f]+.22)],
-C=th?[(T[0]+B[0])/2-dir*U*.05,(T[1]+B[1])/2]:[B[0]*.45+T[0]*.55,B[1]*.45+T[1]*.55].map((v,i)=>i?v:v+dir*(f-3.5)*U*.06);
-const at=s=>{const a=(1-s)**2,b=2*s*(1-s),e=s*s,x=a*B[0]+b*C[0]+e*T[0],y=a*B[1]+b*C[1]+e*T[1];let dx=2*(1-s)*(C[0]-B[0])+2*s*(T[0]-C[0]),dy=2*(1-s)*(C[1]-B[1])+2*s*(T[1]-C[1]);const n=Math.hypot(dx,dy)||1;return{x,y,dx:dx/n,dy:dy/n}},off=(p,u,v)=>[p.x+p.dx*u-p.dy*v,p.y+p.dy*u+p.dx*v];
-const e=at(1),pr=th?PROF.map(([s,k])=>[s,k*(s<.3?1:1.02)]):PROF,L1=pr.map(([s,k])=>off(at(s),0,-w*k)),R1=pr.map(([s,k])=>off(at(s),0,w*k)).reverse();
-const F=c[f].children,hh=!!hot[f];c[f].setAttribute('class',hh?'fg hot':'fg');
-D(F[0],[...L1,off(e,0,-w*.93),off(e,w*.62,-w*.68),off(e,w*.98,0),off(e,w*.62,w*.68),off(e,0,w*.93),...R1]);
-const cr=(s,k)=>curve([off(at(s),0,-w*k),off(at(s),w*.12,0),off(at(s),0,w*k)]);F[1].setAttribute('d',(th?'':cr(.36,.5)+cr(.41,.42)));
-D(F[2],[off(e,-w*.38,-w*.5),off(e,w*.3,-w*.56),off(e,w*.72,0),off(e,w*.3,w*.56),off(e,-w*.38,w*.5),off(e,-w*.5,0)],1);
-const t=c[7+f],a=at(1),b=off(a,-w-Math.max(9,w*.55),0),n=Math.max(12,Math.min(22,w*1.05))*(hh?1.2:1),m=Math.max(10.5,Math.min(16,w*.9))*(hh?1.12:1);t.setAttribute('class',hh?'tip hot':'tip');
-const put=(e,p,z)=>{e.setAttribute('x',p[0].toFixed(1));e.setAttribute('y',p[1].toFixed(1));e.setAttribute('font-size',z.toFixed(1))};put(t.children[0],b,n);put(t.children[1],off(a,-w-Math.max(9,w*.55)-n*.62-m*.62-(U<34&&f%2==0?m*1.05:0),0),m)}};
-const size=()=>{HW=$('inn').clientWidth;const X=HW*WW/100;$('deck').style.setProperty('--dk',Math.round(Math.max(104,Math.min(165,X*2.1,innerHeight*.19)))+'px');KH=$('keys').clientHeight;DK=$('deck').clientHeight;$('hs').setAttribute('height',KH+DK);HP.l=HP.r=null;aim()};
+// วาดมือเป็นรูปเดียวต่อเนื่องจากปลายนิ้ว P[1..5] (จุดบนสุดของนิ้ว), U = ขนาดมือ, ky = แนวง่ามนิ้ว
+const FW=[0,.25,.225,.23,.222,.19],BY=[0,0,.2,.02,.08,.38];
+const drawHand=(g,P,U,dir,ky,hot,card)=>{const q=s=>g.querySelector(s),cx=(P[2].x+P[3].x+P[4].x+P[5].x)/4-dir*U*.18,fat=U<34?1.22:1,bx=f=>cx+dir*(f-3.5)*U*.56,sm=(e,p,z)=>e.setAttribute('d',curve(p,z));
+const RT=[cx-dir*U*.5,ky+U*1.75],A=[];
+for(let f=1;f<=5;f++){const w=U*FW[f]*fat,T=[P[f].x,P[f].y+w];let B,C;
+if(f==1){const l=Math.hypot(RT[0]-T[0],RT[1]-T[1])||1,m=Math.min(U*1.25,l*.6);B=[T[0]+(RT[0]-T[0])/l*m,T[1]+(RT[1]-T[1])/l*m];C=[(T[0]+B[0])/2-dir*U*.06,(T[1]+B[1])/2+U*.03]}
+else{B=[bx(f),ky+U*BY[f]];C=[B[0]*.5+T[0]*.5+dir*(f-3.4)*U*.05,(B[1]+T[1])/2]}
+const at=s=>{const a=(1-s)**2,b=2*s*(1-s),e=s*s,dx=2*(1-s)*(C[0]-B[0])+2*s*(T[0]-C[0]),dy=2*(1-s)*(C[1]-B[1])+2*s*(T[1]-C[1]),n=Math.hypot(dx,dy)||1;return{x:a*B[0]+b*C[0]+e*T[0],y:a*B[1]+b*C[1]+e*T[1],dx:dx/n,dy:dy/n}},off=(p,u,v)=>[p.x+p.dx*u-p.dy*v*dir,p.y+p.dy*u+p.dx*v*dir],e=at(1);
+// ขอบนิ้ว: v ลบ = ฝั่งโป้ง, v บวก = ฝั่งก้อย
+const pr=f==1?[[.05,1.12],[.3,1],[.55,1.08],[.8,1.03]]:[[.12,1.14],[.34,1.02],[.52,1.06],[.72,.97],[.88,.97]];
+const a=pr.map(([s,k])=>off(at(s),0,-w*k)),z=pr.map(([s,k])=>off(at(s),0,w*k)).reverse(),cap=[off(e,w*.1,-w*.93),off(e,w*.66,-w*.66),off(e,w,0),off(e,w*.66,w*.66),off(e,w*.1,w*.93)];
+A[f]={w,at,off,e,a,z,cap,B}}
+const I=A[2].a[0],th=A[1].z[A[1].z.length-1],web=(f,d)=>[(A[f].z[A[f].z.length-1][0]+A[f+1].a[0][0])/2,ky+U*d];
+const body=[[cx-dir*U*.72,ky+U*2.25],[cx-dir*U*1,ky+U*1.72],[(A[1].a[0][0]+cx-dir*U*1)/2-dir*U*.04,(A[1].a[0][1]+ky+U*1.72)/2+U*.03],
+...A[1].a,...A[1].cap,...A[1].z,[th[0]*.45+I[0]*.55-dir*U*.02,Math.max(th[1],I[1])*.6+(th[1]+I[1])*.2+U*.12],
+...A[2].a,...A[2].cap,...A[2].z,web(2,.16),...A[3].a,...A[3].cap,...A[3].z,web(3,.18),...A[4].a,...A[4].cap,...A[4].z,web(4,.36),...A[5].a,...A[5].cap,...A[5].z,
+[cx+dir*U*1.1,ky+U*.85],[cx+dir*U*1,ky+U*1.45],[cx+dir*U*.76,ky+U*2],[cx+dir*U*.8,ky+U*2.7],[cx+dir*U*.84,ky+U*3.6],[cx-dir*U*.76,ky+U*3.6],[cx-dir*U*.7,ky+U*2.8]];
+for(const k of['clipPath path','.sh','.li','.ol'])sm(q(k),body,1);q('.li').setAttribute('transform',`translate(${(-dir*U*.075).toFixed(1)} ${(-U*.03).toFixed(1)})`);
+const put=(e,x,y,z)=>{e.setAttribute('x',x.toFixed(1));e.setAttribute('y',y.toFixed(1));e.setAttribute('font-size',z.toFixed(1))},FG=g.querySelectorAll('.fg'),TP=g.querySelectorAll('.tip'),PM=q('.palm').children;
+for(let f=1;f<=5;f++){const{w,at,off,e,a,z,cap,B}=A[f],hh=!!hot[f],F=FG[f-1].children,G=g.querySelectorAll('linearGradient')[f-1];FG[f-1].setAttribute('class',hh?'fg hot':'fg');
+sm(F[0],[...a,...cap,...z]);sm(F[1],[...a.slice(1),...cap,...z.slice(0,-1)]);const r=at(.16);for(const[k,v]of[['x1',e.x],['y1',e.y],['x2',r.x],['y2',r.y]])G.setAttribute(k,v.toFixed(1));
+const cr=(s,k)=>curve([off(at(s),-w*.05,-w*k),off(at(s),w*.06,0),off(at(s),-w*.05,w*k)]);F[2].setAttribute('d',f==1?cr(.36,.42)+cr(.44,.3):cr(.44,.34)+cr(.485,.44)+cr(.53,.34)+cr(.75,.2));
+sm(F[3],[off(e,-w*.75,-w*.42),off(e,-w*.1,-w*.58),off(e,w*.52,-w*.42),off(e,w*.72,0),off(e,w*.52,w*.42),off(e,-w*.1,w*.58),off(e,-w*.75,w*.42),off(e,-w*.92,0)],1);
+const t=TP[f-1],n=card?26:U<34?(hh?17:14):hh?24:19;t.setAttribute('class',hh?'tip hot':'tip');
+if(card){const x=P[f].x-dir*(f==1?4:0);put(t.children[0],x,P[f].y-36,n);put(t.children[1],x,P[f].y-13,14)}
+else{put(t.children[0],P[f].x,P[f].y-n*.55,n);const c=at(f==1?.42:.5);put(t.children[1],c.x,c.y,U<34?12:15)}}
+put(PM[0],cx+dir*U*.02,ky+U*1.02,U*.62);put(PM[1],cx+dir*U*.02,ky+U*1.52,U>40?14:.1)};
+const size=()=>{HW=$('inn').clientWidth;const X=HW*WW/100;document.body.classList.toggle('wide',X>=56);$('deck').style.setProperty('--dk',Math.round(Math.max(96,Math.min(215,Math.min(62,X)*3.5,innerHeight*.26)))+'px');KH=$('keys').clientHeight;DK=$('deck').clientHeight;$('hs').setAttribute('height',KH+DK);HP.l=HP.r=null;aim()};
+const nameEnd=()=>Math.min(KH-24,KH*.625+(HW*WW/100>=56?42:56));
 const aim=()=>{for(const h of['l','r']){HOT[h]={};HT[h]=null;if(edit!==null||!steps.length||ended)continue;const ok=n=>n.h==h&&(n.mine||mode=='listen');let j=steps.findIndex((q,i)=>i>=idx&&q.n.some(ok));if(j<0)j=steps.findLastIndex(q=>q.n.some(ok));if(j<0)continue;
-const X=HW*WW/100,at={},top=Math.min(KH-26,KH*.625+40),av=KH-top;steps[j].n.filter(ok).forEach(n=>{const g=geo[n.m],b=BLK.includes(n.m%12);at[n.f]={x:(g[0]+g[1]/2)*HW/100,b};if(j==idx&&!n.hit)HOT[h][n.f]=1});
+const X=HW*WW/100,at={},top=nameEnd(),av=KH-top;steps[j].n.filter(ok).forEach(n=>{const g=geo[n.m],b=BLK.includes(n.m%12);at[n.f]={x:(g[0]+g[1]/2)*HW/100,b};if(j==idx&&!n.hit)HOT[h][n.f]=1});
 const fs=Object.keys(at).map(Number).sort(),dir=h=='r'?1:-1,T={};for(let f=1;f<=5;f++){let x;if(at[f])x=at[f].x;else{const a=fs.filter(k=>k<f).pop(),c=fs.find(k=>k>f);if(a&&c)x=at[a].x+(at[c].x-at[a].x)*(f-a)/(c-a);else{const k=a||c,g0=at[k].b?at[k].x+dir*X/2*(f>k?1:-1)-dir*X*(f>k?1:-1):at[k].x;x=g0+dir*(f-k)*X}}T[f]={x,y:at[f]?.b?KH*.42:top+av*[0,.66,.1,0,.1,.36][f]}}HT[h]=T}};
 const paint=dt=>{for(const h of['l','r']){const g=$('hg'+h),T=HT[h];g.style.display=T?'':'none';if(!T){HP[h]=null;continue}
 let P=HP[h];if(!P){P=HP[h]={};for(let f=1;f<=5;f++)P[f]={...T[f]}}const k=still?1:Math.min(1,dt*14);for(let f=1;f<=5;f++){P[f].x+=(T[f].x-P[f].x)*k;P[f].y+=(T[f].y-P[f].y)*k}
-drawHand(g,P,Math.min(62,HW*WW/100),h=='r'?1:-1,KH+DK*.42,KH+DK,HOT[h])}};
+{const U=Math.min(62,HW*WW/100);drawHand(g,P,U,h=='r'?1:-1,nameEnd()+U*2.1,HOT[h])}}};
 const build=()=>{const x=L[S.i],ms=x.n.map(n=>n.m);lo=12*Math.floor(Math.min(...ms)/12);hi=12*Math.ceil(Math.max(...ms)/12);if(hi==lo)hi+=12;if(edit!==null){lo=Math.min(lo,48);hi=Math.max(hi,72)}const PN=Object.fromEntries(Object.entries(PMAP()).map(([k,v])=>[v,cname(k)]));const W=[];for(let m=lo;m<=hi;m++)if(!BLK.includes(m%12))W.push(m);const w=100/W.length;let c=0,h='';geo={};
 for(let m=lo;m<=hi;m++){const b=BLK.includes(m%12);geo[m]=b?[c*w-w*.3,w*.6]:[c++*w,w];h+=`<u class="${b?'k':'w'}" data-m="${m}" style="left:${geo[m][0]}%;width:${geo[m][1]}%"><small class="pc">${esc(PN[m]||'')}</small>${b?'':`<span class="nm">${SOL[m%12]}<small>${ABC[m%12]}</small></span>`}</u>`}
 $('inn').style.maxWidth=W.length*80+'px';$('inn').style.minWidth=W.length>15?W.length*24+'px':'';document.body.classList.toggle('dense',W.length>22&&edit===null);$('keys').innerHTML=h;K={};document.querySelectorAll('#keys u').forEach(u=>K[u.dataset.m]=u);
@@ -229,7 +239,7 @@ const col=h=>h=='l'?'var(--l)':'var(--r)';
 const light=(m,h,ms)=>{const u=K[m];if(!u)return;u.style.setProperty('--c',col(h));u.classList.add('on');if(ms)setTimeout(()=>u.classList.remove('on'),ms)};
 
 // ---- มือ ----
-const hand=(id,right)=>{const P={};[[24,104],[62,22],[100,6],[138,20],[174,58]].forEach(([x,y],i)=>P[i+1]={x:right?x:200-x,y});$(id).innerHTML=`<svg viewBox="0 0 200 250" aria-hidden="true"><g class="hd">${handSVG()}</g></svg>`;drawHand($(id).querySelector('g'),P,46,right?1:-1,132,250,{})};
+const hand=(id,right)=>{const P={};[[24,190],[74,86],[126,58],[172,72],[218,116]].forEach(([x,y],i)=>P[i+1]={x:right?x:240-x,y});$(id).innerHTML=`<svg viewBox="0 0 240 320" aria-hidden="true"><g class="hd">${handSVG(id,right?'r':'l')}</g></svg>`;drawHand($(id).querySelector('g'),P,48,right?1:-1,178,{},1)};
 hand('gl',0);hand('gr',1);
 
 // ---- บรรทัดห้าเส้น ----
