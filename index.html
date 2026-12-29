@@ -20,8 +20,16 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
 <style>
 #play{background:var(--felt);color:#fff;padding-block:18px 24px}
-.top{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.top h1{font-size:26px;margin-right:auto}
+.top select{margin-right:auto}.top{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#hd{background:#3a0614;color:#fff}#hd .wrap{display:flex;align-items:flex-end;gap:8px 28px;flex-wrap:wrap;padding-top:max(8px,env(safe-area-inset-top))}#hd h1{font-size:22px;margin-right:auto;padding-block:10px}
+#tabs{display:flex;gap:4px}#tabs a{--on:var(--felt);--fg:#fff;display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border-radius:12px 12px 0 0;color:#f3d5db;text-decoration:none;font-weight:600;white-space:nowrap}@media(hover:hover){#tabs a:not([aria-current]):hover{background:#5f0a20}}#tabs a:focus-visible{outline:3px solid var(--l);outline-offset:-3px}#tabs .sm{display:none}
+#tabs svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs [data-t=lessons],#tabs [data-t=settings]{--on:var(--bg);--fg:var(--ink)}#tabs [data-t=songs]{--on:var(--l);--fg:#0c2430}#tabs [data-t=how]{--on:var(--r);--fg:#2a0c14}
+#tabs [aria-current=page]{background:var(--on);color:var(--fg)}
+[data-tab]{min-height:calc(100dvh - 58px)}[data-tab][hidden]{display:none}
+@media(max-width:1000px){#tabs svg{display:none}#tabs a{padding-inline:12px}#hd .wrap{column-gap:12px}}
+@media(max-width:860px){#tabs .lg{display:none}#tabs .sm{display:inline}}
+@media(max-width:640px){#hd h1{padding-block:4px 8px;font-size:20px}#tabs{position:fixed;inset:auto 0 0;z-index:20;gap:0;background:#3a0614;padding:4px 4px max(4px,env(safe-area-inset-bottom));border-top:1px solid #7d2b41}#tabs a{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:4px 2px;border-radius:10px;font-size:12px;line-height:1.3}#tabs svg{display:block}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
 .top select{background:var(--deep);max-width:100%;font-size:16px}
 .top option{background:#5f0a20;color:#fff}
 #goal{max-width:70ch}#coach{display:grid;gap:8px 40px;margin-bottom:14px}@media(min-width:820px){#coach{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
@@ -68,11 +76,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .ctl button{background:var(--deep)}.ctl #go{background:var(--r);color:#2a0c14;font:600 18px Mitr,Anuphan;min-width:130px}
 .seg{display:flex;background:var(--deep);border-radius:10px}.seg button{background:none;padding-inline:12px}.seg [aria-pressed=true],.ctl>[aria-pressed=true]{background:#fff;color:#2a0c14}
 .ctl select{background:var(--deep)}.ctl option{background:#5f0a20;color:#fff}.ctl label{display:flex;gap:8px;align-items:center;min-height:44px}input[type=range]{width:120px;accent-color:var(--r);height:44px}
-.more{margin-top:6px}.more summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:600}.more .ctl{margin-top:4px}
+#ebar{margin-top:10px}#ebar[hidden]{display:none}
 #hint{margin-top:10px;min-height:1.6em}
 .short #keys .k{height:52%}
-#fs{background:var(--deep)}@media(hover:none),(max-width:900px){#fs{background:var(--r);color:#2a0c14;font-weight:600}}
-@media(max-width:600px){#sts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#sts li{flex:none}.top h1{font-size:22px;flex:1 1 100%}.top select{flex:1}}
+#fsb{background:var(--deep)}@media(hover:none),(max-width:900px){#fsb{background:var(--r);color:#2a0c14;font-weight:600}}
+@media(max-width:600px){#sts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#sts li{flex:none}.top select{flex:1}}
 @media(max-height:500px){#staff{height:80px}#lane{height:70px}#keys{height:150px}}
 /* โหมดเต็มจอ: ทุกอย่างพอดีจอ ไม่ต้องเลื่อน */
 #bar,#tip{display:none}.full{overflow:hidden}
@@ -85,8 +93,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:640px){.full #bt{visibility:hidden;flex:1 1 0}}
 @media(max-height:500px){.full .stage{display:grid;grid-template:"b s" 64px "v v" minmax(0,1fr)/minmax(0,1fr) auto}.full #bar{grid-area:b}.full .sheet{grid-area:s;padding:2px 8px;width:min(36vw,280px)}.full #staff{height:60px}.full .view{grid-area:v}.full #say{top:4px}.full #say span{font-size:14px;padding:2px 10px}.full #keys{height:clamp(130px,44vh,190px)}#done{gap:4px}#done h2{font-size:20px}}
 </style>
-<section id="play"><div class="wrap">
-<div class="top"><h1>เปียโนจากศูนย์</h1><select id="pick" aria-label="เลือกบทเรียน"></select><button id="fs">ฝึกเต็มจอ</button></div>
+<header id="hd"><div class="wrap"><h1>เปียโนจากศูนย์</h1><nav id="tabs" aria-label="เมนูหลัก"><a href="#home" data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM9 5v14M15 5v14M7.500 5v7h3V5M13.500 5v7h3V5"/></svg><span class="lg">หน้าแรก</span><span class="sm" aria-hidden="true">หน้าแรก</span></a><a href="#lessons" data-t="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h10"/></svg><span class="lg">บทเรียน</span><span class="sm" aria-hidden="true">บทเรียน</span></a><a href="#songs" data-t="songs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0a3 3 0 0 1 6 0"/></svg><span class="lg">เพลงของฉัน</span><span class="sm" aria-hidden="true">เพลงของฉัน</span></a><a href="#how" data-t="how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.500 11v3h7v-3A6 6 0 0 0 12 3M9.500 21h5"/></svg><span class="lg">ฝึกอย่างไรให้เล่นเป็น</span><span class="sm" aria-hidden="true">วิธีฝึก</span></a><a href="#settings" data-t="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg><span class="lg">ตั้งค่า</span><span class="sm" aria-hidden="true">ตั้งค่า</span></a></nav></div></header>
+<section id="play" data-tab="home"><div class="wrap">
+<div class="top"><select id="pick" aria-label="เลือกบทเรียน"></select><button id="fsb">ฝึกเต็มจอ</button></div>
 <ol id="sts" aria-label="ขั้นฝึกของบทนี้"></ol>
 <div id="coach"><div><h2 id="ct"></h2><p id="goal"></p></div><div><ol id="ch"></ol><details id="cf"><summary>ถ้ายังทำไม่ได้</summary><p></p></details></div></div>
 <div class="stage">
@@ -106,13 +115,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <label for="seg" id="segl">ช่วง <select id="seg"></select></label>
 </div>
 <p id="hint"></p>
-<details class="more"><summary>ตัวเลือกเพิ่มเติม: ต่อคีย์บอร์ด ตั้งปุ่ม การแสดงผล</summary><div class="ctl">
-<button id="map" aria-pressed="false">ตั้งปุ่มเอง</button><button id="mapx" hidden>คืนปุ่มเริ่มต้น</button>
-<button id="midi" aria-pressed="false">ต่อคีย์บอร์ด USB (MIDI)</button>
-<button id="mic" aria-pressed="false">ฟังเปียโนจริงผ่านไมค์</button>
-
-<button id="lab" aria-pressed="true">ชื่อโน้ต</button><button id="hnd" aria-pressed="true">รูปมือบนคีย์</button><button id="stf" aria-pressed="false">บรรทัดห้าเส้น</button>
-</div></details>
+<div class="ctl" id="ebar" hidden><button id="mapd">เสร็จแล้ว</button><button id="mapx">คืนปุ่มเริ่มต้น</button></div>
 </div></section>
 
 <style>
@@ -123,7 +126,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #lessons [aria-current=true]{background:light-dark(#fff3c4,#4a1a27)}
 .st{display:inline-flex}.st svg{width:18px;height:18px}.st path{fill:light-dark(#ecd9dd,#46232d)}.st .y{fill:light-dark(#e0a800,#ffd028)}
 </style>
-<section class="list"><div class="wrap"><h2>18 บทเรียน เรียงจากง่ายไปยาก</h2><ol id="lessons"></ol></div></section>
+<section class="list" data-tab="lessons" hidden><div class="wrap"><h2>18 บทเรียน เรียงจากง่ายไปยาก</h2><ol id="lessons"></ol></div></section>
 
 <style>
 .mine{background:var(--l);color:#0c2430;padding-block:40px}.mine h2{font-size:32px;margin-bottom:8px}.mine h3{font-size:20px;margin-bottom:8px}
@@ -134,7 +137,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .mine button{background:#0c2430;color:#fff}#mylist{list-style:none;margin:0;padding:0}#mylist li{display:flex;gap:8px;margin-bottom:8px;align-items:center}#mylist li button:first-child{flex:1;text-align:left;background:#fff;color:#0c2430;font-weight:600;overflow-wrap:anywhere}
 #msg{margin-top:12px;font-weight:600;min-height:1.6em}
 </style>
-<section class="mine" id="mine"><div class="wrap"><h2>เพลงของฉัน</h2><p>อยากเล่นเพลงไหน ใส่คอร์ด โน้ต หรือไฟล์ MIDI ของเพลงนั้น แล้วเว็บจะทำเป็นบทฝึกพร้อมเลขนิ้วให้ เพลงเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+<section class="mine" id="mine" data-tab="songs" hidden><div class="wrap"><h2>เพลงของฉัน</h2><p>อยากเล่นเพลงไหน ใส่คอร์ด โน้ต หรือไฟล์ MIDI ของเพลงนั้น แล้วเว็บจะทำเป็นบทฝึกพร้อมเลขนิ้วให้ เพลงเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
 <div class="g">
 <form id="tf"><h3>พิมพ์คอร์ดหรือโน้ต</h3>
 <label for="ft">ชื่อเพลง<input id="ft" maxlength="60" placeholder="เช่น เพลงโปรดของฉัน"></label>
@@ -158,11 +161,22 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .day{display:flex;gap:4px;margin-bottom:20px}.day div{background:#8f1230;color:#fff;padding:10px;border-radius:8px;line-height:1.35;font-size:15px}.day b{display:block;font:600 22px Mitr}
 .plan{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.plan dt{font-weight:600}.plan dd{margin:0}
 </style>
-<section class="how"><div class="wrap"><h2>ฝึกอย่างไรให้เล่นเป็น</h2><div class="g">
+<section class="how" data-tab="how" hidden><div class="wrap"><h2>ฝึกอย่างไรให้เล่นเป็น</h2><div class="g">
 <div><h3>นิ้วทุกนิ้วมีเลข</h3><p>โป้ง 1 ชี้ 2 กลาง 3 นาง 4 ก้อย 5 เหมือนกันทั้งสองมือ วางหนึ่งนิ้วต่อหนึ่งคีย์ รูปมือบนคีย์จะวางนิ้วให้ดูว่าอยู่คีย์ไหน นิ้วที่มีสีคือนิ้วที่ต้องกด</p><div class="pair"><div><div class="hand" id="gl"></div></div><div><div class="hand" id="gr"></div></div></div></div>
 <div><h3>ท่านั่งและมือ</h3><ul><li>นั่งครึ่งเก้าอี้ด้านหน้า หลังตรง ศอกสูงใกล้เคียงคีย์</li><li>โค้งนิ้วเหมือนถือลูกบอล กดด้วยปลายนิ้ว</li><li>ไหล่กับข้อมือผ่อนคลาย ถ้าเจ็บหรือเกร็งให้หยุดพัก</li><li>ตามองจอมากกว่ามองมือ ให้นิ้วจำตำแหน่งเอง</li></ul></div>
 <div><h3>วันละ 15 นาที</h3><div class="day"><div style="flex:3"><b>3</b>ทวนบทเก่า</div><div style="flex:7"><b>7</b>บทใหม่ช้าๆ</div><div style="flex:5"><b>5</b>เพลงที่ชอบ</div></div>
 <dl class="plan"><dt>สัปดาห์ 1</dt><dd>บท 1–4 รู้จักนิ้ว หาโน้ต แยกนิ้ว</dd><dt>สัปดาห์ 2</dt><dd>บท 5–7 ห้านิ้ว จังหวะ เพลงแรก</dd><dt>สัปดาห์ 3</dt><dd>บท 8–10 นิ้วนางกับก้อย และกระโดดข้ามคีย์</dd><dt>สัปดาห์ 4</dt><dd>บท 11–12 ยืดมือ และสเกล</dd><dt>สัปดาห์ 5</dt><dd>บท 13–15 มือซ้าย และคอร์ด</dd><dt>สัปดาห์ 6</dt><dd>บท 16–18 เล่นสองมือ</dd></dl></div>
+</div></div></section>
+
+<style>
+.set{padding-block:40px}.set h2{font-size:32px;margin-bottom:16px}.set .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 48px}.set h3{font-size:20px;margin-bottom:6px}.set p{max-width:60ch}.set .bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.set button{background:light-dark(#f3e3e7,#46232d);font-weight:600}.set [aria-pressed=true]{background:#8f1230;color:#fff}.set [aria-pressed=true]::before{content:"✓ "}.set #set-msg{margin-bottom:24px;font-weight:600;color:var(--ok);min-height:1.6em}.set ol{margin:8px 0 0;padding-left:1.3em}
+</style>
+<section class="set" data-tab="settings" hidden><div class="wrap"><h2>ตั้งค่า</h2><p id="set-msg" role="status"></p><div class="g">
+<div><h3>ต่อเปียโนหรือคีย์บอร์ดจริง</h3><p>เสียบสาย USB เข้าคอม แล้วเปิดเว็บด้วย Chrome หรือ Edge ถ้าเปียโนไม่มีช่อง USB ให้ใช้ไมค์ฟังแทน</p><div class="bs"><button id="midi" aria-pressed="false">ต่อคีย์บอร์ด USB (MIDI)</button><button id="mic" aria-pressed="false">ฟังเปียโนจริงผ่านไมค์</button></div></div>
+<div><h3>การแสดงผลตอนฝึก</h3><p>ปิดทีละอย่างเมื่อเริ่มจำได้แล้ว จะได้ทดสอบตัวเอง</p><div class="bs"><button id="lab" aria-pressed="true">ชื่อโน้ต</button><button id="hnd" aria-pressed="true">รูปมือบนคีย์</button><button id="stf" aria-pressed="false">บรรทัดห้าเส้น</button></div></div>
+<div><h3>ปุ่มสำหรับเล่น</h3><p>เลือกเองได้ว่าปุ่มไหนบนแป้นพิมพ์คอม หรือคีย์ไหนบนคีย์บอร์ด USB จะเล่นโน้ตอะไร กดแล้วจะพาไปตั้งที่หน้าแรก</p><div class="bs"><button id="map">ตั้งปุ่มเอง</button></div></div>
+<div><h3>เพิ่มลงหน้าจอโฮม</h3><p>เปิดเว็บจากไอคอนได้เหมือนแอป</p><ol><li>iPhone, iPad: เปิดใน Safari กดปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</li><li>Android: เปิดใน Chrome กดเมนู ⋮ แล้วเลือก "เพิ่มลงในหน้าจอหลัก"</li></ol></div>
 </div></div></section>
 
 <script>
@@ -441,7 +455,11 @@ if(st_){n=0;if(pc>=70){stp()[sn]=1;save();list();coach();h='ผ่านขั�
 else if(seg)p+=' ฝึกทั้งเพลงเพื่อเก็บดาว';else if(all){S.stars[key()]=Math.max(S.stars[key()]||0,n);save();list()}else p+=' เลือกสองมือเพื่อเก็บดาว'}
 $('stars').innerHTML=n?st(n).replace(/class="y" fill="#7d4353"/g,'fill="#ffd028"'):'';$('dh').textContent=h;$('dp').textContent=p;if(mode=='listen'){$('again').classList.remove('main');$('nextb').classList.add('main')}$('nextb').textContent=mode=='listen'?'ฝึกทีละโน้ต':st_?(sn<U().length-1?'ขั้นต่อไป':'เล่นทั้งบท'):S.i<L.length-1?'บทถัดไป':'กลับบทแรก';$('done').hidden=false;show()};
 const autos=q=>q.n.forEach(n=>{if(!n.mine){sound(n.m,n.d*60/bpm());light(n.m,n.h,300)}});
-const press=(m,src,vel)=>{ // src: 'mic' = เสียงมาจากเปียโนจริง, 'midi' = คีย์บอร์ด USB
+// ---- แท็บ ----
+const TABS=['home','lessons','songs','how','settings'];let tab='home';
+const go=(k,push=true)=>{if(!TABS.includes(k))k='home';if(k!='home'){if(edit!==null)editOn(false);if(run)toggle();if(full())setFull(false)}const ch=k!=tab;tab=k;document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=e.dataset.tab!=k);document.querySelectorAll('#tabs a').forEach(a=>a.dataset.t==k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(ch){if(push)history.pushState(null,'','#'+k);scrollTo(0,0)}};
+$('tabs').onclick=e=>{const a=e.target.closest('a');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();go(a.dataset.t)}};for(const v of['popstate','hashchange'])addEventListener(v,()=>go(location.hash.slice(1),false));
+const press=(m,src,vel)=>{if(tab!='home'){if(src!='mic')sound(m,0,vel);return} // src: 'mic' = เสียงมาจากเปียโนจริง, 'midi' = คีย์บอร์ด USB
 if(mode=='listen'&&run)return;
 if(src=='mic'){const c=mode=='wait'?steps[idx]?.n.filter(n=>n.mine&&!n.hit):notes.filter(n=>n.mine&&!n.hit&&Math.abs(n.t-t)<.5);const f=c?.find(n=>n.m%12==m%12);if(f)m=f.m;else while(m<lo)m+=12;while(m>hi)m-=12}else if(src!='midi'||ac?.state=='running')sound(m,0,vel);
 let good=null;
@@ -470,7 +488,7 @@ $('bt').textContent=k?`${sn+1}/${u.length} ${k.t}`:x.t;const T=$('tip').firstEle
 const open=(i,m,s)=>{S.i=i;const u=U();if(s===undefined){s=u.findIndex((_,j)=>!S.stp[key()]?.[j]);if(s<0)s=u.length}if(s!=sn||!m)$('cf').open=false;$('tip').hidden=!full()||s===sn&&!!m;sn=s;const x=C();mode=m||x.m||'wait';hs='b';seg=0;save();{const c=CH_(),k=u[sn]?1:Math.ceil(x.end/c);$('segl').style.display=k>1?'':'none';$('seg').innerHTML='<option value="0">ทั้งเพลง</option>'+Array.from({length:k},(_,j)=>`<option value="${j+1}">ช่วง ${j+1}</option>`).join('')}$('pick').value=i;$('hands').style.display=x.two?'':'none';$('bpm').value=bpm();$('bv').textContent=bpm();coach();build();load();list()};
 $('sts').onclick=e=>{const b=e.target.closest('button');if(b)open(S.i,undefined,+b.dataset.s)};
 $('pick').onchange=e=>open(+e.target.value);
-$('lessons').onclick=e=>{const b=e.target.closest('button');if(b){open(+b.dataset.i);$('play').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+$('lessons').onclick=e=>{const b=e.target.closest('button');if(b){open(+b.dataset.i);go('home')}};
 $('seg').onchange=e=>{seg=+e.target.value;load()};
 $('modes').onclick=e=>{const m=e.target.dataset.m;if(m){mode=m;load()}};$('hands').onclick=e=>{const h=e.target.dataset.h;if(h){hs=h;load()}};
 const toggle=()=>{wake();if(ended)load();run=!run;if(!run)Object.keys(vox).forEach(quiet);show()};
@@ -478,8 +496,8 @@ $('go').onclick=toggle;$('go2').onclick=()=>{$('tip').hidden=true;toggle()};$('b
 // จัดคีย์ใหม่โดยไม่เสียตำแหน่งที่เล่นอยู่ (หมุนจอ เข้า/ออกเต็มจอ)
 const relay=()=>{const k=steps;build();steps=k;notes.forEach(n=>{const g=geo[n.m];n.e.style.left=`calc(${g[0]}% + 2px)`;n.e.style.width=`calc(${g[1]}% - 4px)`});size();if(!ended)show()};
 let lock=null;const awake=async()=>{try{lock=full()&&!document.hidden?await navigator.wakeLock?.request('screen'):(lock?.release(),null)}catch{}};document.addEventListener('visibilitychange',()=>full()&&awake());
-const setFull=on=>{if(on==full())return;document.body.classList.toggle('full',on);$('tip').hidden=!on;if(on)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});relay();awake();(on?$('go2'):$('fs')).focus({preventScroll:true})};
-$('fs').onclick=()=>{wake();if(edit!==null)editOn(false);setFull(true)};$('fx').onclick=()=>{if(run)toggle();setFull(false)};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){if(run)toggle();setFull(false)}});addEventListener('keydown',e=>{if(e.key=='Escape'&&full())setFull(false)});
+const setFull=on=>{if(on==full())return;document.body.classList.toggle('full',on);$('tip').hidden=!on;if(on)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});relay();awake();(on?$('go2'):$('fsb')).focus({preventScroll:true})};
+$('fsb').onclick=()=>{wake();if(edit!==null)editOn(false);setFull(true)};$('fx').onclick=()=>{if(run)toggle();setFull(false)};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){if(run)toggle();setFull(false)}});addEventListener('keydown',e=>{if(e.key=='Escape'&&full())setFull(false)});
 $('keys').addEventListener('contextmenu',e=>e.preventDefault());
 $('again').onclick=()=>{load();toggle()};
 $('nextb').onclick=()=>mode=='listen'?open(S.i,U()[sn]?.m||'wait',sn):U()[sn]?open(S.i,undefined,sn+1):open((S.i+1)%L.length);$('nextb').addEventListener('click',()=>$('play').scrollIntoView({behavior:still?'auto':'smooth'}));
@@ -488,14 +506,14 @@ const lab=()=>{const c=document.body.classList;c.toggle('nolabel',!S.lab);c.togg
 
 // ---- รับการกด ----
 const editAt=m=>{edit=m;document.querySelectorAll('.pickd').forEach(e=>e.classList.remove('pickd'));K[m]?.classList.add('pickd');$('say').hidden=false;say(`${SOL[m%12]} (${ABC[m%12]}${Math.floor(m/12)-1}) ใช้ปุ่มไหน? กดปุ่มบนแป้นพิมพ์หรือคีย์บอร์ด USB`)};
-const editOn=on=>{if(on&&ended)load();if(run)toggle();edit=on?60:null;$('map').setAttribute('aria-pressed',on);$('map').textContent=on?'เสร็จแล้ว':'ตั้งปุ่มเอง';$('mapx').hidden=!on;build();load();if(on){editAt(60);$('hint').textContent='แตะคีย์เปียโนที่จะตั้ง แล้วกดปุ่มที่อยากใช้ ตั้งเสร็จจะเลื่อนไปคีย์ขาวถัดไปเอง กด Esc เพื่อจบ'}else $('hint').textContent=HINT};
+const editOn=on=>{if(on&&ended)load();if(run)toggle();edit=on?60:null;$('ebar').hidden=!on;build();load();if(on){editAt(60);$('hint').textContent='แตะคีย์เปียโนที่จะตั้ง แล้วกดปุ่มที่อยากใช้ ตั้งเสร็จจะเลื่อนไปคีย์ขาวถัดไปเอง กด Esc เพื่อจบ'}else $('hint').textContent=HINT};
 const stepOn=()=>{let m=edit+1;while(BLK.includes(m%12))m++;const at=m>hi?lo:m;build();editAt(at)};
 const setPC=c=>{const o={...PMAP()};for(const k in o)if(o[k]==edit)delete o[k];o[c]=edit;S.pc=o;save();stepOn()};
 const setMM=a=>{for(const k in S.mm)if(S.mm[k]==edit)delete S.mm[k];if(a==edit)delete S.mm[a];else S.mm[a]=edit;save();sound(edit,.4);stepOn()};
-$('map').onclick=e=>{e.currentTarget.blur();editOn(edit===null)};$('mapx').onclick=()=>{S.pc=null;S.mm={};save();build();editAt(60);$('hint').textContent='คืนปุ่มเริ่มต้นแล้ว'};
+$('map').onclick=()=>{go('home');editOn(true)};$('mapd').onclick=e=>{e.currentTarget.blur();editOn(false)};$('mapx').onclick=()=>{S.pc=null;S.mm={};save();build();editAt(60);$('hint').textContent='คืนปุ่มเริ่มต้นแล้ว'};
 const ptr={};$('keys').addEventListener('pointerdown',e=>{const u=e.target.closest('u');if(!u)return;e.preventDefault();if(edit!==null){sound(+u.dataset.m,.4);editAt(+u.dataset.m);return}ptr[e.pointerId]=+u.dataset.m;press(+u.dataset.m)});
 for(const v of['pointerup','pointercancel'])addEventListener(v,e=>{if(e.pointerId in ptr){release(ptr[e.pointerId]);delete ptr[e.pointerId]}});
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.matches('input:not([type=range]):not([type=checkbox])'))return;if(edit!==null){if(e.code=='Escape')editOn(false);else if(!e.repeat&&e.code&&!/^(Tab|Space|Escape|F\d+|CapsLock|Meta.*|Alt.*|Control.*)$/.test(e.code)){e.preventDefault();setPC(e.code)}return}if(e.code=='Space'&&!e.target.closest('button')){e.preventDefault();if(!e.repeat)toggle();return}const m=PMAP()[e.code];if(m===undefined||m<lo||m>hi)return;e.preventDefault();if(e.repeat||held[e.code])return;held[e.code]=m;press(m)});
+addEventListener('keydown',e=>{if(tab!='home')return;if(e.ctrlKey||e.metaKey||e.altKey||/^(SELECT|TEXTAREA)$/.test(e.target.tagName)||e.target.matches('input:not([type=range]):not([type=checkbox])'))return;if(edit!==null){if(e.code=='Escape')editOn(false);else if(!e.repeat&&e.code&&!/^(Tab|Space|Escape|F\d+|CapsLock|Meta.*|Alt.*|Control.*)$/.test(e.code)){e.preventDefault();setPC(e.code)}return}if(e.code=='Space'&&!e.target.closest('button')){e.preventDefault();if(!e.repeat)toggle();return}const m=PMAP()[e.code];if(m===undefined||m<lo||m>hi)return;e.preventDefault();if(e.repeat||held[e.code])return;held[e.code]=m;press(m)});
 addEventListener('keyup',e=>{if(held[e.code]){release(held[e.code]);delete held[e.code]}});
 addEventListener('blur',()=>{Object.values(held).forEach(release);held={}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&mode!='wait')toggle()});
@@ -536,7 +554,7 @@ let best;for(let i=0;i<QL[q].length;i++){const v=QL[q].map((n,j)=>root+n+(j<i?12
 mid=(best.w.reduce((a,b)=>a+b)/best.w.length+53)/2;best.w.forEach(m=>o.push([t,d,m,1,1,k.split(':')[0]]));t+=d}return o};
 const melody=(s,u)=>{s=s.replace(/ซอล/g,'ซ').replace(/โด/g,'ด').replace(/เร/g,'ร').replace(/มี/g,'ม').replace(/ฟา/g,'ฟ').replace(/ลา/g,'ล').replace(/ที/g,'ท').replace(/[|\n]/g,' ');const P={ด:0,ร:2,ม:4,ฟ:5,ซ:7,ช:7,ล:9,ท:11,C:0,D:2,E:4,F:5,G:7,A:9,B:11},o=[];let t=0,last=null;const re=/\s+|([ดรมฟซชลทA-G])([#♯b♭]?)([0-8]?)([ํ'’]*)([ฺ,]*)|([-–—])|(0)|(.)/g;let x;
 while(x=re.exec(s)){if(x[8])throw'อ่านโน้ต "'+x[8]+'" ไม่ออก';if(x[1]){const oct=x[3]?+x[3]-4:x[4].length-x[5].length,m=60+P[x[1]]+(x[2]?/[#♯]/.test(x[2])?1:-1:0)+12*oct;if(m<36||m>96)throw'โน้ต "'+x[0]+'" สูงหรือต่ำเกินคีย์บอร์ด';last=[t,u,m,1,0];o.push(last);t+=u}else if(x[6]){if(last)last[1]+=u;t+=u}else if(x[7]){last=null;t+=u}}return o};
-const add=(t,b,n,g)=>{n.sort((a,c)=>a[0]-c[0]);const o=Math.floor(n[0][0]/4)*4;n.forEach(x=>x[0]-=o);const s={id:'u'+Date.now(),t,b:Math.max(40,Math.min(160,Math.round(b/5)*5||70)),n,g};S.my.push(s);L.push(mk(s));const ok=save();open(L.length-1);msg(ok?`เพิ่ม "${t}" แล้ว`:`เพิ่ม "${t}" แล้ว แต่พื้นที่เบราว์เซอร์เต็มหรือถูกปิด เพลงจะหายเมื่อปิดหน้า`);$('play').scrollIntoView()};
+const add=(t,b,n,g)=>{n.sort((a,c)=>a[0]-c[0]);const o=Math.floor(n[0][0]/4)*4;n.forEach(x=>x[0]-=o);const s={id:'u'+Date.now(),t,b:Math.max(40,Math.min(160,Math.round(b/5)*5||70)),n,g};S.my.push(s);L.push(mk(s));const ok=save();open(L.length-1);msg(ok?`เพิ่ม "${t}" แล้ว`:`เพิ่ม "${t}" แล้ว แต่พื้นที่เบราว์เซอร์เต็มหรือถูกปิด เพลงจะหายเมื่อปิดหน้า`);$('hint').textContent=$('msg').textContent;go('home')};
 $('tf').onsubmit=e=>{e.preventDefault();try{const c=chords($('fc').value),m=melody($('fm').value,+$('fs').value);if(!c.length&&!m.length)throw'ใส่คอร์ดหรือทำนองอย่างน้อยหนึ่งช่อง';add($('ft').value.trim()||'เพลงใหม่',+$('fb').value,[...finger(m,0),...finger(c,1)],m.length?'':'กดคอร์ดด้วยมือซ้ายแล้วร้องตามไปด้วย ไม่ต้องยกนิ้วที่ใช้ร่วมกันระหว่างคอร์ด');e.target.reset()}catch(x){msg(typeof x=='string'?x:'เพิ่มเพลงไม่สำเร็จ ลองตรวจโน้ตอีกครั้ง')}};
 const txt=b=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{return new TextDecoder('windows-874').decode(b)}};
 const readMidi=b=>{const v=new DataView(b),u=new Uint8Array(b),id=p=>String.fromCharCode(...u.slice(p,p+4));if(b.byteLength<14||id(0)!='MThd')throw'ไฟล์นี้ไม่ใช่ MIDI (ไฟล์คาราโอเกะ .emk กับ .mp3 ใช้ไม่ได้)';const div=v.getUint16(12);if(div&0x8000)throw'ไฟล์ MIDI แบบ SMPTE ยังไม่รองรับ';let p=8+v.getUint32(4),bpm=0,tk=0;const G={};
@@ -551,9 +569,9 @@ $('mf').onsubmit=e=>{e.preventDefault();if(!MF)return;const q=n=>Math.round(n*4)
 let sh=0;if($('mw').checked){let bs=1e9;for(const k of[0,-1,1,-2,2,-3,3,-4,4,-5,5,6]){const c=[...R,...B].filter(n=>BLK.includes((n[2]+k+120)%12)).length;if(c<bs){bs=c;sh=k}}}
 const conv=(ns,h,a,z)=>{const o={};ns.forEach(n=>{let m=n[2]+sh;const t=q(n[0]);(o[t]??={})[m]=[t,Math.max(.25,q(n[1])),m,1,h]});let g=Object.values(o).map(x=>Object.values(x).sort((a,b)=>a[2]-b[2]));if(!h&&$('mo').checked)g=g.map(x=>x.slice(-1));g=g.map(x=>x.slice(-5));let f=g.flat();if(!f.length)return[];const av=f.reduce((s,n)=>s+n[2],0)/f.length,k=12*Math.round(((h?50:70)-av)/12);f.forEach(n=>{n[2]+=k;while(n[2]<a)n[2]+=12;while(n[2]>z)n[2]-=12});const seen=new Set();f=f.filter(n=>{const k=n[0]+'/'+n[2];return!seen.has(k)&&seen.add(k)});return finger(f,h)};
 const r=conv(R,0,60,84),b=conv(B,1,36,59);if(!r.length&&!b.length)return msg('แนวที่เลือกไม่มีโน้ต');add(MF.name,MF.bpm,[...r,...b],sh?`ย้ายคีย์จากไฟล์เดิม ${sh>0?'+':''}${sh} ครึ่งเสียงเพื่อให้กดง่ายขึ้น เริ่มจากฟังก่อน แล้วฝึกทีละช่วง`:'')};
-$('mylist').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i){open(+b.dataset.i);$('play').scrollIntoView();return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='ยืนยันลบ';return}const i=+b.dataset.del,cur=S.i,x=L[i];L.splice(i,1);S.my=S.my.filter(s=>s.id!=x.id);delete S.stars[x.id];delete S.bpm[x.id];if(cur==i)open(0);else{if(cur>i)S.i--;save();list()}msg(`ลบ "${x.t}" แล้ว`)};
+$('mylist').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i){open(+b.dataset.i);go('home');return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='ยืนยันลบ';return}const i=+b.dataset.del,cur=S.i,x=L[i];L.splice(i,1);S.my=S.my.filter(s=>s.id!=x.id);delete S.stars[x.id];delete S.bpm[x.id];if(cur==i)open(0);else{if(cur>i)S.i--;save();list()}msg(`ลบ "${x.t}" แล้ว`)};
 
-$('hint').textContent=HINT;open(S.i);lab();size();{const ro=new ResizeObserver(()=>{if(narrow(L[S.i])!=trim&&edit===null)relay();else if($('inn').clientWidth!=HW||$('keys').clientHeight!=KH)size()});addEventListener('resize',()=>size());ro.observe($('inn').parentNode);ro.observe($('inn'));ro.observe($('keys'))}document.fonts?.ready.then(staff);requestAnimationFrame(n=>{last=n;frame(n)});
+new MutationObserver(()=>{const t=$('hint').textContent;$('set-msg').textContent=t==HINT?'':t}).observe($('hint'),{childList:true});$('hint').textContent=HINT;open(S.i);lab();size();go(location.hash.slice(1),false);{const ro=new ResizeObserver(()=>{if(!$('inn').clientWidth)return;if(narrow(L[S.i])!=trim&&edit===null)relay();else if($('inn').clientWidth!=HW||$('keys').clientHeight!=KH)size()});addEventListener('resize',()=>$('inn').clientWidth&&size());ro.observe($('inn').parentNode);ro.observe($('inn'));ro.observe($('keys'))}document.fonts?.ready.then(staff);requestAnimationFrame(n=>{last=n;frame(n)});
 navigator.permissions?.query({name:'midi'}).then(p=>p.state=='granted'&&midiOn()).catch(()=>{});
 }
 </script>
