@@ -40,7 +40,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #done[hidden]{display:none}#done h2{font-size:24px}#done svg{width:36px;height:36px}
 #done button{background:#fff;color:#2a0c14}#done .main{background:var(--r)}#done div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #inn{position:relative;margin:auto}
-#names{position:relative;height:32px;background:#d81e45}#names span{position:absolute;top:3px;height:26px;border-radius:7px;text-align:center;color:#fff;font:500 15px/26px Mitr,Anuphan,sans-serif;white-space:nowrap}#names .cur{background:var(--c);color:#2a0c14;font-weight:600}.nolabel #names span:not(.cur){visibility:hidden}
+#names{position:relative;height:8px;background:#d81e45}#names span{display:none;position:absolute;top:3px;height:26px;border-radius:7px;text-align:center;color:#fff;font:500 15px/26px Mitr,Anuphan,sans-serif;white-space:nowrap}#names .cur{background:var(--c);color:#2a0c14;font-weight:600}.nolabel #names span:not(.cur){visibility:hidden}
+#keys .w .nm{position:absolute;top:62.5%;left:0;right:0;font-size:16px;line-height:1.1}#keys .nm small{display:block}#keys .w .pc{position:absolute;top:6px;left:0;right:0}.nolabel #keys .nm{visibility:hidden}
+@media(max-width:600px){#keys .w .nm{font-size:13px;letter-spacing:-.03em}#keys .w .nm small{display:block}}
 #deck{height:62px;background:#5f0a20}#hs{position:absolute;left:0;bottom:0;width:100%;pointer-events:none;z-index:3;overflow:hidden}.nohand #hs{display:none}.nohand #deck{height:0}
 #hs .sk{opacity:.5}#hs line,#hs ellipse{stroke:#2a0c14}#hs .sk .f{stroke:#ffe3d6}#hs ellipse{fill:#ffe3d6;stroke-width:2}
 #hs circle{fill:#fff;stroke:#2a0c14;stroke-width:1.5}#hs text{font:600 14px Mitr,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#2a0c14}
@@ -166,8 +168,8 @@ const prep=x=>{x.n??=[...parse(x.r,'r'),...parse(x.l,'l')];x.n.sort((a,b)=>a.t-b
 L.forEach(prep);
 const mk=s=>prep({id:s.id,t:s.t,b:s.b,s:'',g:s.g||'เพลงของฉัน เริ่มจากฟังก่อน แล้วฝึกทีละช่วงสั้นๆ',n:s.n.map(([t,d,m,f,h,c])=>({t,d,m,f,h:h?'l':'r',c}))});
 
-let S={hand:true,staff:false,i:0,stars:{},bpm:{},lab:true,my:[],pc:null,mm:{}};try{Object.assign(S,JSON.parse(localStorage.getItem('piano0')||'{}'))}catch{}
-S.my=S.my.filter(x=>{try{L.push(mk(x));return true}catch{return false}});if(!L[S.i])S.i=0;const key=()=>L[S.i].id||S.i;
+let S={hand:true,staff:true,i:0,stars:{},bpm:{},lab:true,my:[],pc:null,mm:{}};try{Object.assign(S,JSON.parse(localStorage.getItem('piano0')||'{}'))}catch{}
+if(!S.v){S.v=2;S.staff=S.lab=true}S.my=S.my.filter(x=>{try{L.push(mk(x));return true}catch{return false}});if(!L[S.i])S.i=0;const key=()=>L[S.i].id||S.i;
 const save=()=>{try{localStorage.setItem('piano0',JSON.stringify(S));return true}catch{return false}};
 
 // ---- เสียง ----
@@ -190,14 +192,14 @@ $('hs').innerHTML=['l','r'].map(h=>`<g id="hg${h}" style="--c:var(--${h})"><g cl
 const size=()=>{HW=$('inn').clientWidth;KH=$('keys').clientHeight;DK=$('deck').clientHeight;R=Math.max(9,Math.min(19,HW*WW/100*.36));$('hs').setAttribute('height',KH+DK);HP.l=HP.r=null;aim()};
 const aim=()=>{for(const h of['l','r']){HOT[h]={};HT[h]=null;if(edit!==null||!steps.length||ended)continue;const ok=n=>n.h==h&&(n.mine||mode=='listen');let j=steps.findIndex((q,i)=>i>=idx&&q.n.some(ok));if(j<0)j=steps.findLastIndex(q=>q.n.some(ok));if(j<0)continue;
 const X=HW*WW/100,at={};steps[j].n.filter(ok).forEach(n=>{const g=geo[n.m],b=BLK.includes(n.m%12);at[n.f]={x:(g[0]+g[1]/2)*HW/100,b};if(j==idx&&!n.hit)HOT[h][n.f]=1});
-const fs=Object.keys(at).map(Number).sort(),dir=h=='r'?1:-1,T={};for(let f=1;f<=5;f++){let x;if(at[f])x=at[f].x;else{const a=fs.filter(k=>k<f).pop(),c=fs.find(k=>k>f);if(a&&c)x=at[a].x+(at[c].x-at[a].x)*(f-a)/(c-a);else{const k=a||c,g0=at[k].b?at[k].x+dir*X/2*(f>k?1:-1)-dir*X*(f>k?1:-1):at[k].x;x=g0+dir*(f-k)*X}}T[f]={x,y:KH*(at[f]?.b?.5:[0,.87,.77,.74,.77,.83][f])}}HT[h]=T}};
+const fs=Object.keys(at).map(Number).sort(),dir=h=='r'?1:-1,T={};for(let f=1;f<=5;f++){let x;if(at[f])x=at[f].x;else{const a=fs.filter(k=>k<f).pop(),c=fs.find(k=>k>f);if(a&&c)x=at[a].x+(at[c].x-at[a].x)*(f-a)/(c-a);else{const k=a||c,g0=at[k].b?at[k].x+dir*X/2*(f>k?1:-1)-dir*X*(f>k?1:-1):at[k].x;x=g0+dir*(f-k)*X}}T[f]={x,y:KH*(at[f]?.b?.5:[0,.93,.88,.865,.88,.915][f])}}HT[h]=T}};
 const paint=dt=>{for(const h of['l','r']){const g=$('hg'+h),T=HT[h];g.style.display=T?'':'none';if(!T){HP[h]=null;continue}
 let P=HP[h];if(!P){P=HP[h]={};for(let f=1;f<=5;f++)P[f]={...T[f]};}const k=still?1:Math.min(1,dt*14);let cx=0;for(let f=1;f<=5;f++){P[f].x+=(T[f].x-P[f].x)*k;P[f].y+=(T[f].y-P[f].y)*k;if(f>1)cx+=P[f].x/4}
 const U=Math.max(R,HW*WW/100*.31),dir=h=='r'?1:-1,sk=g.firstChild,el=sk.children,set=(e,o)=>{for(const a in o)e.setAttribute(a,typeof o[a]=='number'?o[a].toFixed(1):o[a])};set(el[0],{cx,cy:KH+DK*.95,rx:U*3.9,ry:DK*.8});
 for(let f=1;f<=5;f++){const p=P[f],hot=HOT[h][f],x1=f==1?cx-dir*U*3:cx+dir*(f-3.5)*U*1.9,y1=KH+DK*(f==1?.8:.5),c={x1,y1,x2:p.x,y2:p.y};set(el[f],{...c,'stroke-width':R*1.7+4,'stroke-linecap':'round'});set(el[5+f],{...c,'stroke-width':R*1.7,'stroke-linecap':'round'});
 const t=g.children[f];t.setAttribute('class',hot?'tip hot':'tip rest');set(t.firstChild,{cx:p.x,cy:p.y,r:hot?R*1.12:R*.8});set(t.lastChild,{x:p.x,y:p.y})}}};
 const build=()=>{const x=L[S.i],ms=x.n.map(n=>n.m);lo=12*Math.floor(Math.min(...ms)/12);hi=12*Math.ceil(Math.max(...ms)/12);if(hi==lo)hi+=12;if(edit!==null){lo=Math.min(lo,48);hi=Math.max(hi,72)}const PN=Object.fromEntries(Object.entries(PMAP()).map(([k,v])=>[v,cname(k)]));const W=[];for(let m=lo;m<=hi;m++)if(!BLK.includes(m%12))W.push(m);const w=100/W.length;let c=0,h='';geo={};
-for(let m=lo;m<=hi;m++){const b=BLK.includes(m%12);geo[m]=b?[c*w-w*.3,w*.6]:[c++*w,w];h+=`<u class="${b?'k':'w'}" data-m="${m}" style="left:${geo[m][0]}%;width:${geo[m][1]}%"><small class="pc">${esc(PN[m]||'')}</small></u>`}
+for(let m=lo;m<=hi;m++){const b=BLK.includes(m%12);geo[m]=b?[c*w-w*.3,w*.6]:[c++*w,w];h+=`<u class="${b?'k':'w'}" data-m="${m}" style="left:${geo[m][0]}%;width:${geo[m][1]}%"><small class="pc">${esc(PN[m]||'')}</small>${b?'':`<span class="nm">${SOL[m%12]}<small>${ABC[m%12]}</small></span>`}</u>`}
 $('inn').style.maxWidth=W.length*80+'px';$('inn').style.minWidth=W.length>15?W.length*24+'px':'';document.body.classList.toggle('dense',W.length>22&&edit===null);$('keys').innerHTML=h;K={};document.querySelectorAll('#keys u').forEach(u=>K[u.dataset.m]=u);
 $('names').innerHTML=W.map((m,i)=>`<span data-n="${m}" style="left:${i*w}%;width:${w}%">${SOL[m%12]}</span>`).join('');WW=w;steps=[];size();
 $('lane').querySelectorAll('i').forEach(e=>e.remove());W.forEach((m,i)=>i&&$('lane').insertAdjacentHTML('afterbegin',`<i style="left:${i*w}%"></i>`))};
@@ -212,7 +214,7 @@ hand('gl',0);hand('gr',1);
 const staff=()=>{const pg=Math.floor(Math.min(idx,steps.length-1)/8)*8,sh=steps.slice(pg,pg+8),x=L[S.i],up=!!x.r,dn=!!x.l,both=up&&dn,sp=both?4.6:7,y0=both?62:up?100:26,Y=p=>y0-(p-28)*sp,ln=p=>`<path d="M8 ${Y(p)}H512" stroke="#8a6b73"/>`;let s='';
 if(up)s+=[30,32,34,36,38].map(ln).join('')+`<text x="12" y="${Y(32)}" font-family="Noto Music" font-size="${sp*8}">&#x1D11E;</text>`;
 if(dn)s+=[18,20,22,24,26].map(ln).join('')+`<text x="12" y="${Y(24)}" font-family="Noto Music" font-size="${sp*8}">&#x1D122;</text>`;
-sh.forEach((q,i)=>{const X=86+i*54,cur=pg+i==idx&&mode!='';for(const n of q.n){const p=(Math.floor(n.m/12)-1)*7+DEG[n.m%12],y=Y(p),c=cur?'#d81e45':'#2a0c14',st=n.h=='l'?p<22:p<34;
+sh.forEach((q,i)=>{const X=86+i*54,cur=pg+i==idx&&mode!='';if(S.lab)for(const h of['r','l']){const a=q.n.filter(n=>n.h==h);if(a.length)s+=`<text x="${X}" y="${both&&h=='r'?11:125}" text-anchor="middle" font-size="15" font-family="Mitr,Anuphan,sans-serif" fill="${cur?'#d81e45':'#6d4a53'}">${a.length>1?esc(a[0].c||a.map(n=>ABC[n.m%12]).join(' ')):SOL[a[0].m%12]}</text>`}for(const n of q.n){const p=(Math.floor(n.m/12)-1)*7+DEG[n.m%12],y=Y(p),c=cur?'#d81e45':'#2a0c14',st=n.h=='l'?p<22:p<34;
 if(p==28)s+=`<path d="M${X-sp*2} ${y}h${sp*4}" stroke="${c}"/>`;
 s+=`<ellipse cx="${X}" cy="${y}" rx="${sp*1.25}" ry="${sp*.88}" transform="rotate(-18 ${X} ${y})" fill="${n.d>=2?'#fff':c}" stroke="${c}" stroke-width="2"/>`;
 if(n.d<4){const sx=st?X+sp*1.15:X-sp*1.15,e=st?y-sp*6:y+sp*6;s+=`<path d="M${sx} ${y}V${e}${n.d==.5?`q3 8 10 14`:''}" fill="none" stroke="${c}" stroke-width="1.8"/>`}
@@ -275,7 +277,7 @@ const toggle=()=>{wake();if(ended)load();run=!run;if(!run)Object.keys(vox).forEa
 $('go').onclick=toggle;$('again').onclick=()=>{load();toggle()};
 $('nextb').onclick=()=>mode=='listen'?open(S.i):open((S.i+1)%L.length);
 $('bpm').oninput=e=>{S.bpm[key()]=+e.target.value;$('bv').textContent=e.target.value;save()};
-const lab=()=>{const c=document.body.classList;c.toggle('nolabel',!S.lab);c.toggle('nohand',!S.hand);c.toggle('staffon',S.staff);for(const[i,k]of[['lab','lab'],['hnd','hand'],['stf','staff']])$(i).setAttribute('aria-pressed',S[k])};for(const[i,k]of[['lab','lab'],['hnd','hand'],['stf','staff']])$(i).onclick=()=>{S[k]=!S[k];save();lab();size()};
+const lab=()=>{const c=document.body.classList;c.toggle('nolabel',!S.lab);c.toggle('nohand',!S.hand);c.toggle('staffon',S.staff);for(const[i,k]of[['lab','lab'],['hnd','hand'],['stf','staff']])$(i).setAttribute('aria-pressed',S[k])};for(const[i,k]of[['lab','lab'],['hnd','hand'],['stf','staff']])$(i).onclick=()=>{S[k]=!S[k];save();lab();size();staff()};
 
 // ---- รับการกด ----
 const editAt=m=>{edit=m;document.querySelectorAll('.pickd').forEach(e=>e.classList.remove('pickd'));K[m]?.classList.add('pickd');$('say').hidden=false;say(`${SOL[m%12]} (${ABC[m%12]}${Math.floor(m/12)-1}) ใช้ปุ่มไหน? กดปุ่มบนแป้นพิมพ์หรือคีย์บอร์ด USB`)};
