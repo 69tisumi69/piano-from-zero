@@ -11,6 +11,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Mitr,Anuphan,sans-serif;font-weight:600;line-height:1.25;margin:0}p{margin:0}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 .wrap{max-width:1180px;margin:auto;padding-inline:max(16px,3vw,env(safe-area-inset-left),env(safe-area-inset-right))}
 button,select,input{font:inherit;color:inherit}
 button,select{min-height:44px;border-radius:10px;border:0;padding:6px 16px;cursor:pointer;touch-action:manipulation}
@@ -43,7 +44,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:600px){#staff{height:104px}}
 #lane{position:relative;height:clamp(120px,19vh,180px);background:#3a0614;overflow:hidden}
 #lane i{position:absolute;top:0;bottom:0;width:1px;background:#ffffff17}
-.view{position:relative}.scr{isolation:isolate;overflow-x:auto;background:#3a0614}
+.view{position:relative;touch-action:manipulation}.stage{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.scr{isolation:isolate;overflow-x:auto;background:#3a0614}
 #roll{position:absolute;inset:0;will-change:transform}
 #roll b{position:absolute;border-radius:7px;background:var(--c);color:#2a0c14;font:600 17px/1 Mitr;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;transition:opacity .15s;opacity:.55}#roll b.cur{opacity:1;outline:3px solid #fff}
 #roll b.hit{opacity:.25}#roll b.miss{background:#a98a92}#roll b.auto{opacity:.45}
@@ -498,7 +499,12 @@ const relay=()=>{const k=steps;build();steps=k;notes.forEach(n=>{const g=geo[n.m
 let lock=null;const awake=async()=>{try{lock=full()&&!document.hidden?await navigator.wakeLock?.request('screen'):(lock?.release(),null)}catch{}};document.addEventListener('visibilitychange',()=>full()&&awake());
 const setFull=on=>{if(on==full())return;document.body.classList.toggle('full',on);$('tip').hidden=!on;if(on)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});relay();awake();(on?$('go2'):$('fsb')).focus({preventScroll:true})};
 $('fsb').onclick=()=>{wake();if(edit!==null)editOn(false);setFull(true)};$('fx').onclick=()=>{if(run)toggle();setFull(false)};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){if(run)toggle();setFull(false)}});addEventListener('keydown',e=>{if(e.key=='Escape'&&full())setFull(false)});
-$('keys').addEventListener('contextmenu',e=>e.preventDefault());
+// Safari บน iPhone/iPad ยังซูมหรือขึ้นแว่นขยายได้แม้ตั้ง touch-action ไว้ จึงต้องกันที่ตัวเหตุการณ์แตะด้วย
+{const V=document.querySelector('.view'),no=e=>{if(e.cancelable)e.preventDefault()},btn=e=>e.target.closest?.('button');let lt=0;
+$('keys').addEventListener('touchstart',no,{passive:false});
+V.addEventListener('touchend',e=>{if(btn(e))return;wake();const n=e.timeStamp;if(e.target.closest('#keys')||n-lt<400)no(e);lt=n},{passive:false});
+for(const v of['gesturestart','gesturechange','dblclick','contextmenu'])V.addEventListener(v,e=>{if(!btn(e))no(e)},{passive:false});
+document.addEventListener('gesturestart',e=>{if(full())no(e)},{passive:false})}
 $('again').onclick=()=>{load();toggle()};
 $('nextb').onclick=()=>mode=='listen'?open(S.i,U()[sn]?.m||'wait',sn):U()[sn]?open(S.i,undefined,sn+1):open((S.i+1)%L.length);$('nextb').addEventListener('click',()=>$('play').scrollIntoView({behavior:still?'auto':'smooth'}));
 $('bpm').oninput=e=>{S.bpm[bkey()]=+e.target.value;$('bv').textContent=e.target.value;save()};
